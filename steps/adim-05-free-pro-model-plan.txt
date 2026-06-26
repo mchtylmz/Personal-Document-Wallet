@@ -1,0 +1,17 @@
+Adımın amacı
+Free/Pro üyelik state yönetimini ve Pro özellik kilitleme davranışını mock subscription üzerinden planlamak.
+
+Yapılacak dosyalar
+MockSubscriptionService, SubscriptionState, PlanFeature enum veya eşdeğer yapı, SubscriptionViewModel, SubscriptionView, ProLockView.
+
+Teknik kararlar
+Free/Pro ayrımı ilk kodlama aşamasında kesinleştirilmeyecek; karar matrisi uygulama içinde esnek tutulacak. Mock upgrade butonu Pro state'e geçişi simüle edecek.
+
+Kabul kriterleri
+Free kullanıcı Pro aday özelliklerde kilitli durum görmeli. Mock upgrade sonrası Pro state görünmeli. Gerçek ödeme veya StoreKit entegrasyonu yapılmamalı.
+
+Manuel test notları
+Free state, Pro state, kilitli secure notes, kilitli attachment ve mock upgrade akışları denenir.
+
+Durum
+Tamamlandı. Mock subscription state, Free/Pro plan modeli, Pro feature karar matrisi, Pro lock bileşeni, Subscription ekranı ve mock upgrade/downgrade davranışı uygulama iskeletine eklendi. Gerçek ödeme, StoreKit ve backend subscription entegrasyonu bu adımda eklenmedi.

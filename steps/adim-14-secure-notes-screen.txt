@@ -1,0 +1,15 @@
+Adımın amacı
+Güvenli notların tek yerde görüleceği ve Pro kilit davranışının gösterileceği ekranı planla uyumlu oluşturmak.
+
+Yapılacak dosyalar
+SecureNotesView, SecureNotesViewModel, SecureNoteCard, SecureNoteLockView ve security disclaimer componenti.
+
+Teknik kararlar
+Secure notes ilk fazda Pro adayıdır. PIN/biometric placeholder uyarısı ve hassas bilgi saklama uyarısı gösterilecek. Gerçek encryption bu adımda yapılmayabilir.
+
+Kabul kriterleri
+Free kullanıcı Pro kilit ekranı görmeli. Pro state'te demo güvenli not kartları görünebilmeli. Güvenlik uyarısı açık ve dürüst olmalı.
+
+Manuel test notları
+Free/Pro state geçişi, boş güvenli not listesi, uzun not metni ve dark mode kontrol edilir.
+

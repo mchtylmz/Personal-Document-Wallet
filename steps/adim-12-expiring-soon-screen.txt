@@ -1,0 +1,15 @@
+Adımın amacı
+Yaklaşan ve süresi geçmiş belgeleri ayrı bölümler halinde göstermek.
+
+Yapılacak dosyalar
+ExpiringSoonView, ExpiringSoonViewModel, ExpiringSectionView ve urgency badge componentleri.
+
+Teknik kararlar
+7 gün içinde bitecekler, 30 gün içinde bitecekler ve süresi geçmiş belgeler ayrı Section yapılarıyla gösterilecek.
+
+Kabul kriterleri
+Belgeler doğru bölümlere ayrılmalı. Süresi geçmiş belgeler danger badge, yaklaşan belgeler amber badge göstermeli. Boş bölüm varsa empty state görünmeli.
+
+Manuel test notları
+7 gün, 30 gün, geçmiş tarih ve uzak tarih demo kayıtlarıyla sınıflandırma kontrol edilir.
+

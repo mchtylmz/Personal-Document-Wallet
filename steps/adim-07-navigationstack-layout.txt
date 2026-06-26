@@ -1,0 +1,17 @@
+Adımın amacı
+Uygulama navigasyon yapısını NavigationStack, sheet, toolbar ve native iOS davranışlarıyla kurmak.
+
+Yapılacak dosyalar
+AppRouter, AppTab veya AppRoute yapıları, RootView, MainTabView, navigation destination tanımları ve sheet routing yardımcıları.
+
+Teknik kararlar
+Auth öncesi onboarding/login akışı, auth sonrası dashboard merkezli uygulama akışı olacak. NavigationStack ana tercih olacak; UIKit kullanılmayacak.
+
+Kabul kriterleri
+Onboarding'den login'e, login'den dashboard'a, dashboard'dan detay ekranlarına geçiş net çalışmalı. Back davranışı native olmalı.
+
+Manuel test notları
+Geri dönüş, sheet kapatma, tab geçişleri, deep navigation ve logout sonrası auth akışına dönüş test edilir.
+
+Durum
+Tamamlandı. RootView ana uygulama kabuğuna indirildi, MainTabView eklendi, Dashboard/Documents/Expiring/Categories/Profile tab yapısı kuruldu, her tab için bağımsız NavigationStack ve RouterPath bağlandı. Add Document, Document Detail, Search, Subscription, Secure Notes, Settings ve About route placeholder hedefleri merkezi navigation destination mapping üzerinden çalışacak şekilde hazırlandı.

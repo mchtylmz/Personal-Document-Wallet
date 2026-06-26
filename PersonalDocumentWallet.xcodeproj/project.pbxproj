@@ -1,0 +1,695 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000001 /* PersonalDocumentWalletApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* PersonalDocumentWalletApp.swift */; };
+		B10000000000000000000002 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* RootView.swift */; };
+		B10000000000000000000003 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* AppInfo.swift */; };
+		B10000000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* Assets.xcassets */; };
+		B10000000000000000000005 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000006 /* AppTheme.swift */; };
+		B10000000000000000000006 /* AppButtonStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000007 /* AppButtonStyles.swift */; };
+		B10000000000000000000007 /* StatusBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000008 /* StatusBadge.swift */; };
+		B10000000000000000000008 /* PlanBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000009 /* PlanBadge.swift */; };
+		B10000000000000000000009 /* DocumentCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000A /* DocumentCard.swift */; };
+		B1000000000000000000000A /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000B /* EmptyStateView.swift */; };
+		B1000000000000000000000B /* MockUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000C /* MockUser.swift */; };
+		B1000000000000000000000C /* MockUserSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000D /* MockUserSession.swift */; };
+		B1000000000000000000000D /* AuthValidation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000E /* AuthValidation.swift */; };
+		B1000000000000000000000E /* AuthError.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000F /* AuthError.swift */; };
+		B1000000000000000000000F /* AuthResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000010 /* AuthResult.swift */; };
+		B10000000000000000000010 /* MockAuthServicing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000011 /* MockAuthServicing.swift */; };
+		B10000000000000000000011 /* MockAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000012 /* MockAuthService.swift */; };
+		B10000000000000000000012 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000013 /* LoginViewModel.swift */; };
+		B10000000000000000000013 /* RegisterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000014 /* RegisterViewModel.swift */; };
+		B10000000000000000000014 /* ForgotPasswordViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000015 /* ForgotPasswordViewModel.swift */; };
+		B10000000000000000000015 /* PlanFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000016 /* PlanFeature.swift */; };
+		B10000000000000000000016 /* SubscriptionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000017 /* SubscriptionState.swift */; };
+		B10000000000000000000017 /* MockSubscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000018 /* MockSubscriptionService.swift */; };
+		B10000000000000000000018 /* SubscriptionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000019 /* SubscriptionViewModel.swift */; };
+		B10000000000000000000019 /* ProLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000001A /* ProLockView.swift */; };
+		B1000000000000000000001A /* SubscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000001B /* SubscriptionView.swift */; };
+		B1000000000000000000001B /* DocumentCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000001C /* DocumentCategory.swift */; };
+		B1000000000000000000001C /* ReminderPreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000001D /* ReminderPreference.swift */; };
+		B1000000000000000000001D /* WalletDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000001E /* WalletDocument.swift */; };
+		B1000000000000000000001E /* MockDocumentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000001F /* MockDocumentRepository.swift */; };
+		B1000000000000000000001F /* DemoDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000020 /* DemoDataSeeder.swift */; };
+		B10000000000000000000020 /* AppTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000021 /* AppTab.swift */; };
+		B10000000000000000000021 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000022 /* AppRoute.swift */; };
+		B10000000000000000000022 /* RouterPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000023 /* RouterPath.swift */; };
+		B10000000000000000000023 /* AppNavigationDestinations.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000024 /* AppNavigationDestinations.swift */; };
+		B10000000000000000000024 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000025 /* MainTabView.swift */; };
+		B10000000000000000000025 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000026 /* DashboardView.swift */; };
+		B10000000000000000000026 /* PlaceholderFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000027 /* PlaceholderFeatureView.swift */; };
+		B10000000000000000000027 /* DocumentListPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000028 /* DocumentListPlaceholderView.swift */; };
+		B10000000000000000000028 /* ExpiringSoonPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000029 /* ExpiringSoonPlaceholderView.swift */; };
+		B10000000000000000000029 /* CategoriesPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002A /* CategoriesPlaceholderView.swift */; };
+		B1000000000000000000002A /* ProfilePlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002B /* ProfilePlaceholderView.swift */; };
+		B1000000000000000000002B /* AuthSupportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002C /* AuthSupportViews.swift */; };
+		B1000000000000000000002C /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002D /* OnboardingView.swift */; };
+		B1000000000000000000002D /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002E /* LoginView.swift */; };
+		B1000000000000000000002E /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002F /* RegisterView.swift */; };
+		B1000000000000000000002F /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000030 /* ForgotPasswordView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B20000000000000000000001 /* PersonalDocumentWalletApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalDocumentWalletApp.swift; sourceTree = "<group>"; };
+		B20000000000000000000002 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		B20000000000000000000003 /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
+		B20000000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B20000000000000000000005 /* PersonalDocumentWallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PersonalDocumentWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000006 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		B20000000000000000000007 /* AppButtonStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppButtonStyles.swift; sourceTree = "<group>"; };
+		B20000000000000000000008 /* StatusBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadge.swift; sourceTree = "<group>"; };
+		B20000000000000000000009 /* PlanBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanBadge.swift; sourceTree = "<group>"; };
+		B2000000000000000000000A /* DocumentCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentCard.swift; sourceTree = "<group>"; };
+		B2000000000000000000000B /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		B2000000000000000000000C /* MockUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockUser.swift; sourceTree = "<group>"; };
+		B2000000000000000000000D /* MockUserSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockUserSession.swift; sourceTree = "<group>"; };
+		B2000000000000000000000E /* AuthValidation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthValidation.swift; sourceTree = "<group>"; };
+		B2000000000000000000000F /* AuthError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthError.swift; sourceTree = "<group>"; };
+		B20000000000000000000010 /* AuthResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthResult.swift; sourceTree = "<group>"; };
+		B20000000000000000000011 /* MockAuthServicing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAuthServicing.swift; sourceTree = "<group>"; };
+		B20000000000000000000012 /* MockAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAuthService.swift; sourceTree = "<group>"; };
+		B20000000000000000000013 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000014 /* RegisterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterViewModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000015 /* ForgotPasswordViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordViewModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000016 /* PlanFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanFeature.swift; sourceTree = "<group>"; };
+		B20000000000000000000017 /* SubscriptionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionState.swift; sourceTree = "<group>"; };
+		B20000000000000000000018 /* MockSubscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockSubscriptionService.swift; sourceTree = "<group>"; };
+		B20000000000000000000019 /* SubscriptionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewModel.swift; sourceTree = "<group>"; };
+		B2000000000000000000001A /* ProLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProLockView.swift; sourceTree = "<group>"; };
+		B2000000000000000000001B /* SubscriptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionView.swift; sourceTree = "<group>"; };
+		B2000000000000000000001C /* DocumentCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentCategory.swift; sourceTree = "<group>"; };
+		B2000000000000000000001D /* ReminderPreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderPreference.swift; sourceTree = "<group>"; };
+		B2000000000000000000001E /* WalletDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletDocument.swift; sourceTree = "<group>"; };
+		B2000000000000000000001F /* MockDocumentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockDocumentRepository.swift; sourceTree = "<group>"; };
+		B20000000000000000000020 /* DemoDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDataSeeder.swift; sourceTree = "<group>"; };
+		B20000000000000000000021 /* AppTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTab.swift; sourceTree = "<group>"; };
+		B20000000000000000000022 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
+		B20000000000000000000023 /* RouterPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouterPath.swift; sourceTree = "<group>"; };
+		B20000000000000000000024 /* AppNavigationDestinations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationDestinations.swift; sourceTree = "<group>"; };
+		B20000000000000000000025 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		B20000000000000000000026 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		B20000000000000000000027 /* PlaceholderFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderFeatureView.swift; sourceTree = "<group>"; };
+		B20000000000000000000028 /* DocumentListPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentListPlaceholderView.swift; sourceTree = "<group>"; };
+		B20000000000000000000029 /* ExpiringSoonPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpiringSoonPlaceholderView.swift; sourceTree = "<group>"; };
+		B2000000000000000000002A /* CategoriesPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesPlaceholderView.swift; sourceTree = "<group>"; };
+		B2000000000000000000002B /* ProfilePlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePlaceholderView.swift; sourceTree = "<group>"; };
+		B2000000000000000000002C /* AuthSupportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSupportViews.swift; sourceTree = "<group>"; };
+		B2000000000000000000002D /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		B2000000000000000000002E /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		B2000000000000000000002F /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		B20000000000000000000030 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B40000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				B40000000000000000000002 /* Sources */,
+				B40000000000000000000008 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B40000000000000000000002 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				B40000000000000000000003 /* PersonalDocumentWallet */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000003 /* PersonalDocumentWallet */ = {
+			isa = PBXGroup;
+			children = (
+				B40000000000000000000004 /* App */,
+				B40000000000000000000007 /* Auth */,
+				B40000000000000000000009 /* Session */,
+				B4000000000000000000000C /* Subscription */,
+				B40000000000000000000010 /* Models */,
+				B40000000000000000000011 /* Repositories */,
+				B40000000000000000000012 /* Data */,
+				B40000000000000000000013 /* Navigation */,
+				B40000000000000000000006 /* DesignSystem */,
+				B4000000000000000000000A /* ViewModels */,
+				B4000000000000000000000E /* Views */,
+				B40000000000000000000005 /* Resources */,
+			);
+			path = PersonalDocumentWallet;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000004 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000001 /* PersonalDocumentWalletApp.swift */,
+				B20000000000000000000002 /* RootView.swift */,
+				B20000000000000000000003 /* AppInfo.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000005 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000004 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000006 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000006 /* AppTheme.swift */,
+				B20000000000000000000007 /* AppButtonStyles.swift */,
+				B20000000000000000000008 /* StatusBadge.swift */,
+				B20000000000000000000009 /* PlanBadge.swift */,
+				B2000000000000000000000A /* DocumentCard.swift */,
+				B2000000000000000000000B /* EmptyStateView.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000007 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000000E /* AuthValidation.swift */,
+				B2000000000000000000000F /* AuthError.swift */,
+				B20000000000000000000010 /* AuthResult.swift */,
+				B20000000000000000000011 /* MockAuthServicing.swift */,
+				B20000000000000000000012 /* MockAuthService.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000008 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000005 /* PersonalDocumentWallet.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000009 /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000000C /* MockUser.swift */,
+				B2000000000000000000000D /* MockUserSession.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000000A /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B4000000000000000000000B /* Auth */,
+				B4000000000000000000000D /* Subscription */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000000B /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000013 /* LoginViewModel.swift */,
+				B20000000000000000000014 /* RegisterViewModel.swift */,
+				B20000000000000000000015 /* ForgotPasswordViewModel.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000000C /* Subscription */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000016 /* PlanFeature.swift */,
+				B20000000000000000000017 /* SubscriptionState.swift */,
+				B20000000000000000000018 /* MockSubscriptionService.swift */,
+			);
+			path = Subscription;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000000D /* Subscription */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000019 /* SubscriptionViewModel.swift */,
+			);
+			path = Subscription;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000000E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000025 /* MainTabView.swift */,
+				B4000000000000000000001A /* Auth */,
+				B40000000000000000000014 /* Dashboard */,
+				B40000000000000000000016 /* Documents */,
+				B40000000000000000000017 /* Expiring */,
+				B40000000000000000000018 /* Categories */,
+				B40000000000000000000019 /* Profile */,
+				B40000000000000000000015 /* Shared */,
+				B4000000000000000000000F /* Subscription */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000000F /* Subscription */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000001A /* ProLockView.swift */,
+				B2000000000000000000001B /* SubscriptionView.swift */,
+			);
+			path = Subscription;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000010 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000001C /* DocumentCategory.swift */,
+				B2000000000000000000001D /* ReminderPreference.swift */,
+				B2000000000000000000001E /* WalletDocument.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000011 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000001F /* MockDocumentRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000012 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000020 /* DemoDataSeeder.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000013 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000021 /* AppTab.swift */,
+				B20000000000000000000022 /* AppRoute.swift */,
+				B20000000000000000000023 /* RouterPath.swift */,
+				B20000000000000000000024 /* AppNavigationDestinations.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000014 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000026 /* DashboardView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000015 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000027 /* PlaceholderFeatureView.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000016 /* Documents */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000028 /* DocumentListPlaceholderView.swift */,
+			);
+			path = Documents;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000017 /* Expiring */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000029 /* ExpiringSoonPlaceholderView.swift */,
+			);
+			path = Expiring;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000018 /* Categories */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000002A /* CategoriesPlaceholderView.swift */,
+			);
+			path = Categories;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000019 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000002B /* ProfilePlaceholderView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000001A /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000002C /* AuthSupportViews.swift */,
+				B2000000000000000000002D /* OnboardingView.swift */,
+				B2000000000000000000002E /* LoginView.swift */,
+				B2000000000000000000002F /* RegisterView.swift */,
+				B20000000000000000000030 /* ForgotPasswordView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B50000000000000000000001 /* PersonalDocumentWallet */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B90000000000000000000002 /* Build configuration list for PBXNativeTarget "PersonalDocumentWallet" */;
+			buildPhases = (
+				B60000000000000000000001 /* Sources */,
+				B30000000000000000000001 /* Frameworks */,
+				B70000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PersonalDocumentWallet;
+			productName = PersonalDocumentWallet;
+			productReference = B20000000000000000000005 /* PersonalDocumentWallet.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B80000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2620;
+				LastUpgradeCheck = 2620;
+				TargetAttributes = {
+					B50000000000000000000001 = {
+						CreatedOnToolsVersion = 26.2;
+					};
+				};
+			};
+			buildConfigurationList = B90000000000000000000001 /* Build configuration list for PBXProject "PersonalDocumentWallet" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B40000000000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B40000000000000000000008 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B50000000000000000000001 /* PersonalDocumentWallet */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B70000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000004 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B60000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000001 /* PersonalDocumentWalletApp.swift in Sources */,
+				B10000000000000000000002 /* RootView.swift in Sources */,
+				B10000000000000000000003 /* AppInfo.swift in Sources */,
+				B10000000000000000000005 /* AppTheme.swift in Sources */,
+				B10000000000000000000006 /* AppButtonStyles.swift in Sources */,
+				B10000000000000000000007 /* StatusBadge.swift in Sources */,
+				B10000000000000000000008 /* PlanBadge.swift in Sources */,
+				B10000000000000000000009 /* DocumentCard.swift in Sources */,
+				B1000000000000000000000A /* EmptyStateView.swift in Sources */,
+				B1000000000000000000000B /* MockUser.swift in Sources */,
+				B1000000000000000000000C /* MockUserSession.swift in Sources */,
+				B1000000000000000000000D /* AuthValidation.swift in Sources */,
+				B1000000000000000000000E /* AuthError.swift in Sources */,
+				B1000000000000000000000F /* AuthResult.swift in Sources */,
+				B10000000000000000000010 /* MockAuthServicing.swift in Sources */,
+				B10000000000000000000011 /* MockAuthService.swift in Sources */,
+				B10000000000000000000012 /* LoginViewModel.swift in Sources */,
+				B10000000000000000000013 /* RegisterViewModel.swift in Sources */,
+				B10000000000000000000014 /* ForgotPasswordViewModel.swift in Sources */,
+				B10000000000000000000015 /* PlanFeature.swift in Sources */,
+				B10000000000000000000016 /* SubscriptionState.swift in Sources */,
+				B10000000000000000000017 /* MockSubscriptionService.swift in Sources */,
+				B10000000000000000000018 /* SubscriptionViewModel.swift in Sources */,
+				B10000000000000000000019 /* ProLockView.swift in Sources */,
+				B1000000000000000000001A /* SubscriptionView.swift in Sources */,
+				B1000000000000000000001B /* DocumentCategory.swift in Sources */,
+				B1000000000000000000001C /* ReminderPreference.swift in Sources */,
+				B1000000000000000000001D /* WalletDocument.swift in Sources */,
+				B1000000000000000000001E /* MockDocumentRepository.swift in Sources */,
+				B1000000000000000000001F /* DemoDataSeeder.swift in Sources */,
+				B10000000000000000000020 /* AppTab.swift in Sources */,
+				B10000000000000000000021 /* AppRoute.swift in Sources */,
+				B10000000000000000000022 /* RouterPath.swift in Sources */,
+				B10000000000000000000023 /* AppNavigationDestinations.swift in Sources */,
+				B10000000000000000000024 /* MainTabView.swift in Sources */,
+				B10000000000000000000025 /* DashboardView.swift in Sources */,
+				B10000000000000000000026 /* PlaceholderFeatureView.swift in Sources */,
+				B10000000000000000000027 /* DocumentListPlaceholderView.swift in Sources */,
+				B10000000000000000000028 /* ExpiringSoonPlaceholderView.swift in Sources */,
+				B10000000000000000000029 /* CategoriesPlaceholderView.swift in Sources */,
+				B1000000000000000000002A /* ProfilePlaceholderView.swift in Sources */,
+				B1000000000000000000002B /* AuthSupportViews.swift in Sources */,
+				B1000000000000000000002C /* OnboardingView.swift in Sources */,
+				B1000000000000000000002D /* LoginView.swift in Sources */,
+				B1000000000000000000002E /* RegisterView.swift in Sources */,
+				B1000000000000000000002F /* ForgotPasswordView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B90000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B90000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES_AGGRESSIVE;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B90000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Personal Document Wallet";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mucahit.personaldocumentwallet;
+				PRODUCT_NAME = PersonalDocumentWallet;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B90000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Personal Document Wallet";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mucahit.personaldocumentwallet;
+				PRODUCT_NAME = PersonalDocumentWallet;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B90000000000000000000001 /* Build configuration list for PBXProject "PersonalDocumentWallet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B90000000000000000000003 /* Debug */,
+				B90000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B90000000000000000000002 /* Build configuration list for PBXNativeTarget "PersonalDocumentWallet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B90000000000000000000005 /* Debug */,
+				B90000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B80000000000000000000001 /* Project object */;
+}

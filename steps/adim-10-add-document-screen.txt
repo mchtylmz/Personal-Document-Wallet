@@ -1,0 +1,15 @@
+Adımın amacı
+Yeni belge ekleme formunu native SwiftUI form davranışlarıyla oluşturmak.
+
+Yapılacak dosyalar
+AddDocumentView, AddDocumentViewModel, DocumentFormFields, ReminderPicker, AttachmentPlaceholderView ve validation helperları.
+
+Teknik kararlar
+Belge adı, kategori, son geçerlilik tarihi, açıklama, güvenli not, hatırlatma tercihi ve fotoğraf/PDF placeholder alanı olacak. Free limit aşımı Pro uyarısı gösterecek.
+
+Kabul kriterleri
+Belge adı, kategori ve tarih zorunlu olmalı. Geçmiş tarih uyarı vermeli. Başarılı kayıt listeye yansımalı. Güvenli not ve attachment alanları Pro adayı olarak işaretlenebilmeli.
+
+Manuel test notları
+Boş form, geçmiş tarih, Free limit, başarılı kayıt, cancel ve save davranışları denenir.
+

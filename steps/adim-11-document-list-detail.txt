@@ -1,0 +1,15 @@
+Adımın amacı
+Belge listesi ve belge detay ekranlarını kart, badge ve native navigation davranışlarıyla geliştirmek.
+
+Yapılacak dosyalar
+DocumentListView, DocumentDetailView, DocumentCard, DocumentDetailSection, StatusBadge ve liste/detail ViewModel dosyaları.
+
+Teknik kararlar
+Liste kategori filtreleri, arama kısa yolu, belge kartları, süresi yaklaşan/geçmiş badge, Free limit bilgisi ve Pro CTA içerecek. Detay ekranı belge bilgilerini ve placeholder aksiyonları gösterecek.
+
+Kabul kriterleri
+Belge kartından detay ekranına geçiş çalışmalı. Kalan gün ve badge doğru hesaplanmalı. Detail ekranında açıklama, güvenli not placeholder, attachment placeholder ve hatırlatma durumu görünmeli.
+
+Manuel test notları
+Normal, yaklaşan, geçmiş ve eksik bilgi belgeleriyle liste/detail davranışı test edilir.
+

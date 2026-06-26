@@ -1,0 +1,17 @@
+Adımın amacı
+Plan tamamlandıktan sonra native iOS Xcode proje iskeletini oluşturmak ve SwiftUI temel app lifecycle yapısını hazırlamak.
+
+Yapılacak dosyalar
+PersonalDocumentWallet.xcodeproj, Sources veya uygulama target klasörü, app entry dosyası, asset catalog, launch screen placeholder ve temel target ayarları.
+
+Teknik kararlar
+Deployment target iOS 17+ olacak. SwiftUI App lifecycle kullanılacak. Bundle identifier reverse-domain formatında belirlenecek. App display name Personal Document Wallet olacak.
+
+Kabul kriterleri
+Xcode projesi açılmalı. Shared scheme görünmeli. iOS Simulator için Debug build alınabilmeli. Henüz feature ekranları detaylandırılmadan temel boş iskelet çalışmalı.
+
+Manuel test notları
+Xcode ile proje açılır. Simulator seçilir. Build alınır. App adının Personal Document Wallet olarak görüneceği ayarlar kontrol edilir.
+
+Durum
+Tamamlandı. PersonalDocumentWallet.xcodeproj, shared scheme, temel SwiftUI app lifecycle dosyaları, asset catalog ve iOS 17+ target ayarları oluşturuldu.

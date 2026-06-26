@@ -1,0 +1,15 @@
+Adımın amacı
+Kategori bazlı gezinme ve hızlı arama deneyimini oluşturmak.
+
+Yapılacak dosyalar
+CategoriesView, SearchView, CategoryChip, CategorySummaryCard, SearchViewModel ve filter helperları.
+
+Teknik kararlar
+Kategoriler Passport, Visa, Insurance, Warranty, Subscription, Invoice, Contract ve Other olacak. Arama belge adı, kategori, açıklama ve not alanlarını kapsayacak.
+
+Kabul kriterleri
+Kategori seçimi listeyi filtrelemeli. SearchView hızlı sonuç göstermeli. Gelişmiş arama Pro adayı olarak etiketlenebilmeli.
+
+Manuel test notları
+Her kategori, boş kategori, arama sonucu yok, açıklama ile arama ve not ile arama senaryoları denenir.
+

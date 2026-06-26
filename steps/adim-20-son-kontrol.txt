@@ -1,0 +1,15 @@
+Adımın amacı
+Plan-first teslimi ve sonraki Xcode kurulumuna geçiş hazırlığını son kez doğrulamak.
+
+Yapılacak dosyalar
+Mevcut dosyalar üzerinde kontrol yapılır; gerekirse README, PLAN.md, .gitignore ve steps düzeltmeleri uygulanır.
+
+Teknik kararlar
+Bu adımda Swift, Xcode project veya PHP backend kodu oluşturulmayacak. Sadece plan, dokümantasyon ve dosya düzeni doğrulanacak.
+
+Kabul kriterleri
+PLAN.md 62 başlık içerir. steps dosya sayısı 20'dir. .gitignore PLAN.md ve local/private dosyaları hariç tutar. Swift/Xcode/PHP dosyası yoktur. Sonraki adım Xcode iOS proje kurulumu için hazırdır.
+
+Manuel test notları
+find, rg ve git status çıktıları kontrol edilir. Eksik başlık, eksik step veya yanlışlıkla oluşmuş kod dosyası varsa düzeltilir.
+
