@@ -13,3 +13,5 @@ Demo verilerle dashboard dolu görünmeli. Free/Pro badge doğru state gösterme
 Manuel test notları
 Demo data ile dashboard, boş data state, Free ve Pro state, küçük ekran ve dark mode kontrol edilir.
 
+Durum
+Tamamlandı. DashboardView App Store kalitesine daha yakın olacak şekilde yeniden düzenlendi. Kullanıcı karşılama alanı, Free/Pro badge, belge metrikleri, yaklaşan belge önizlemeleri, kategori özetleri, son eklenen belgeler, güvenlik durumu kartı, Pro upgrade kartı ve hızlı aksiyonlar eklendi. DashboardViewModel ve dashboard bileşenleri ayrıştırıldı.

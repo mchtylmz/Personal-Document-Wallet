@@ -13,3 +13,5 @@ Belge adı, kategori ve tarih zorunlu olmalı. Geçmiş tarih uyarı vermeli. Ba
 Manuel test notları
 Boş form, geçmiş tarih, Free limit, başarılı kayıt, cancel ve save davranışları denenir.
 
+Durum
+Tamamlandı. AddDocumentView, AddDocumentViewModel, DocumentFormFields, ReminderPicker ve AttachmentPlaceholderView eklendi. Form belge adı, kategori, son geçerlilik tarihi, açıklama, güvenli not, hatırlatma tercihi ve fotoğraf/PDF placeholder alanını destekler. Free limit uyarısı, mock Pro upgrade aksiyonu, geçmiş tarih validasyonu ve SwiftData local kayıt akışı eklendi.

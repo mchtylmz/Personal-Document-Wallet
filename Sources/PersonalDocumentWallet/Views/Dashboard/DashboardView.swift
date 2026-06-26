@@ -8,25 +8,33 @@ struct DashboardView: View {
     @Environment(RouterPath.self) private var router
     @Query(sort: \WalletDocument.expirationDate) private var documents: [WalletDocument]
 
+    private var viewModel: DashboardViewModel {
+        DashboardViewModel(
+            documents: documents,
+            userName: session.currentUser?.fullName ?? "Demo User",
+            plan: subscriptionService.state.plan,
+            isPro: subscriptionService.state.isPro
+        )
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.Spacing.xLarge) {
-                header
-                authStatus
-                subscriptionStatus
-                documentSummary
-                demoDocuments
+                hero
+                summaryMetrics
+                categorySummary
+                expiringPreview
+                recentDocuments
+                securityCard
+                UpgradeCard(plan: viewModel.plan) {
+                    togglePlan()
+                }
                 quickActions
-                EmptyStateView(
-                    systemImage: "lock.shield",
-                    title: "Secure notes are planned",
-                    message: "PIN, biometric lock, reminders, mock auth, and mock subscription features will be added in the next steps."
-                )
             }
             .padding(AppTheme.Spacing.xLarge)
         }
         .background(AppTheme.ColorToken.screenBackground)
-        .navigationTitle("Home")
+        .navigationTitle("Dashboard")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -46,50 +54,29 @@ struct DashboardView: View {
         }
     }
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            HStack {
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
+            HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
-                    Text(AppInfo.displayName)
+                    Text("Welcome, \(viewModel.userName)")
                         .font(.largeTitle.bold())
                         .foregroundStyle(AppTheme.ColorToken.primary)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    Text("Native iOS foundation and design system are ready.")
-                        .font(.title3)
+                    Text("Your important personal documents are tracked locally with demo data and mock account state.")
+                        .font(.body)
                         .foregroundStyle(AppTheme.ColorToken.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
                 Spacer(minLength: AppTheme.Spacing.medium)
             }
 
-            HStack {
-                PlanBadge(plan: subscriptionService.state.plan)
+            HStack(spacing: AppTheme.Spacing.small) {
+                PlanBadge(plan: viewModel.plan)
                 StatusBadge(status: .secure)
             }
         }
-    }
-
-    private var authStatus: some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            HStack(alignment: .top) {
-                Image(systemName: session.isAuthenticated ? "person.crop.circle.fill.badge.checkmark" : "person.crop.circle.badge.questionmark")
-                    .font(.title2)
-                    .foregroundStyle(AppTheme.ColorToken.primary)
-
-                VStack(alignment: .leading, spacing: AppTheme.Spacing.xSmall) {
-                    Text(session.isAuthenticated ? "Mock session active" : "Mock session ready")
-                        .font(.headline)
-
-                    Text(session.currentUser?.email ?? "Login, register, and forgot password logic is wired for upcoming auth screens.")
-                        .font(.subheadline)
-                        .foregroundStyle(AppTheme.ColorToken.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Spacer()
-            }
-        }
         .padding(AppTheme.Spacing.large)
         .background(AppTheme.ColorToken.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
@@ -99,116 +86,164 @@ struct DashboardView: View {
         )
     }
 
-    private var subscriptionStatus: some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            HStack(alignment: .top) {
-                Image(systemName: subscriptionService.state.isPro ? "crown.fill" : "crown")
-                    .font(.title2)
-                    .foregroundStyle(subscriptionService.state.isPro ? AppTheme.ColorToken.pro : AppTheme.ColorToken.primary)
+    private var summaryMetrics: some View {
+        VStack(spacing: AppTheme.Spacing.medium) {
+            HStack(spacing: AppTheme.Spacing.medium) {
+                SummaryMetricCard(
+                    title: "Documents",
+                    value: "\(viewModel.documentCount)",
+                    systemImage: "doc.text.fill",
+                    tint: AppTheme.ColorToken.primary
+                )
 
-                VStack(alignment: .leading, spacing: AppTheme.Spacing.xSmall) {
-                    Text(subscriptionService.state.isPro ? "Mock Pro active" : "Mock Free active")
-                        .font(.headline)
-
-                    Text(subscriptionService.state.limitText)
-                        .font(.subheadline)
-                        .foregroundStyle(AppTheme.ColorToken.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Spacer()
-
-                Button {
-                    if subscriptionService.state.isPro {
-                        subscriptionService.downgradeToFree()
-                    } else {
-                        subscriptionService.upgradeToPro()
-                    }
-                } label: {
-                    Image(systemName: subscriptionService.state.isPro ? "arrow.down.circle" : "arrow.up.circle.fill")
-                        .font(.title2)
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(subscriptionService.state.isPro ? AppTheme.ColorToken.secondaryText : AppTheme.ColorToken.pro)
-                .accessibilityLabel(subscriptionService.state.isPro ? "Switch to mock Free" : "Switch to mock Pro")
+                SummaryMetricCard(
+                    title: "Expiring",
+                    value: "\(viewModel.expiringSoonCount)",
+                    systemImage: "clock.badge.exclamationmark.fill",
+                    tint: AppTheme.ColorToken.warning
+                )
             }
 
-            ProLockView(
-                feature: .secureNotes,
-                isLocked: !subscriptionService.canAccess(.secureNotes)
-            ) {
-                subscriptionService.upgradeToPro()
-            }
-        }
-        .padding(AppTheme.Spacing.large)
-        .background(AppTheme.ColorToken.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous)
-                .stroke(AppTheme.ColorToken.border, lineWidth: 1)
-        )
-    }
+            HStack(spacing: AppTheme.Spacing.medium) {
+                SummaryMetricCard(
+                    title: "Categories",
+                    value: "\(viewModel.categorySummaries.count)",
+                    systemImage: "square.grid.2x2.fill",
+                    tint: AppTheme.ColorToken.success
+                )
 
-    private var documentSummary: some View {
-        HStack(spacing: AppTheme.Spacing.medium) {
-            metricCard(title: "Documents", value: "\(documents.count)", systemImage: "doc.text.fill")
-            metricCard(title: "Expiring", value: "\(expiringSoonCount)", systemImage: "clock.badge.exclamationmark.fill")
+                SummaryMetricCard(
+                    title: "Plan",
+                    value: viewModel.plan.rawValue,
+                    systemImage: viewModel.isPro ? "crown.fill" : "person.crop.circle",
+                    tint: viewModel.isPro ? AppTheme.ColorToken.pro : AppTheme.ColorToken.primary
+                )
+            }
         }
     }
 
-    private var demoDocuments: some View {
+    private var categorySummary: some View {
         VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            HStack {
-                Text("Demo documents")
-                    .font(.title2.bold())
-                    .foregroundStyle(AppTheme.ColorToken.primary)
+            sectionHeader(title: "Category overview", systemImage: "square.grid.2x2.fill")
 
-                Spacer()
-
-                StatusBadge(status: documents.isEmpty ? .pro : .valid)
-            }
-
-            if documents.isEmpty {
+            if viewModel.categorySummaries.isEmpty {
                 EmptyStateView(
-                    systemImage: "doc.badge.plus",
-                    title: "Demo data is being prepared",
-                    message: "Local-first sample documents will appear here after SwiftData seeding completes."
+                    systemImage: "folder.badge.plus",
+                    title: "No categories yet",
+                    message: "Demo data will populate category summaries after local seeding."
                 )
             } else {
-                ForEach(documents.prefix(4)) { document in
-                    Button {
-                        router.navigate(to: .documentDetail(document.id))
-                    } label: {
-                        DocumentCard(
-                            title: document.title,
-                            category: document.category.rawValue,
-                            expirationText: document.expirationText,
-                            remainingText: document.remainingText,
-                            status: document.status
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: AppTheme.Spacing.medium)], spacing: AppTheme.Spacing.medium) {
+                    ForEach(viewModel.categorySummaries) { summary in
+                        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
+                            Image(systemName: summary.category.systemImage)
+                                .font(.title3)
+                                .foregroundStyle(AppTheme.ColorToken.primary)
+
+                            Text(summary.category.rawValue)
+                                .font(.headline)
+                                .foregroundStyle(AppTheme.ColorToken.primary)
+                                .lineLimit(1)
+
+                            Text("\(summary.count) documents")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(AppTheme.ColorToken.secondaryText)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(AppTheme.Spacing.large)
+                        .background(AppTheme.ColorToken.cardBackground)
+                        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous)
+                                .stroke(AppTheme.ColorToken.border, lineWidth: 1)
                         )
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
     }
 
-    private func metricCard(title: String, value: String, systemImage: String) -> some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
-            Image(systemName: systemImage)
-                .font(.headline)
-                .foregroundStyle(AppTheme.ColorToken.primary)
+    private var expiringPreview: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
+            sectionHeader(title: "Needs attention", systemImage: "clock.badge.exclamationmark.fill")
 
-            Text(value)
-                .font(.title.bold())
-                .foregroundStyle(AppTheme.ColorToken.primary)
-
-            Text(title)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(AppTheme.ColorToken.secondaryText)
-                .textCase(.uppercase)
+            if viewModel.expiringSoonDocuments.isEmpty {
+                EmptyStateView(
+                    systemImage: "checkmark.seal.fill",
+                    title: "No urgent documents",
+                    message: "Documents expiring within 30 days or already expired will appear here."
+                )
+            } else {
+                ForEach(viewModel.expiringSoonDocuments.prefix(3)) { document in
+                    ExpiringPreviewCard(document: document) {
+                        router.navigate(to: .documentDetail(document.id))
+                    }
+                }
+            }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var recentDocuments: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
+            sectionHeader(title: "Recently added", systemImage: "clock.arrow.circlepath")
+
+            if viewModel.recentDocuments.isEmpty {
+                EmptyStateView(
+                    systemImage: "doc.badge.plus",
+                    title: "No documents yet",
+                    message: "Add a document or keep demo data enabled to fill this area."
+                )
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(viewModel.recentDocuments) { document in
+                        RecentDocumentRow(document: document) {
+                            router.navigate(to: .documentDetail(document.id))
+                        }
+
+                        if document.id != viewModel.recentDocuments.last?.id {
+                            Divider()
+                                .padding(.leading, 64)
+                        }
+                    }
+                }
+                .background(AppTheme.ColorToken.cardBackground)
+                .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous)
+                        .stroke(AppTheme.ColorToken.border, lineWidth: 1)
+                )
+            }
+        }
+    }
+
+    private var securityCard: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
+            HStack(alignment: .top, spacing: AppTheme.Spacing.medium) {
+                Image(systemName: "lock.shield.fill")
+                    .font(.title2)
+                    .foregroundStyle(AppTheme.ColorToken.success)
+
+                VStack(alignment: .leading, spacing: AppTheme.Spacing.xSmall) {
+                    Text("Security status")
+                        .font(.headline)
+                        .foregroundStyle(AppTheme.ColorToken.primary)
+
+                    Text(viewModel.securitySummary)
+                        .font(.subheadline)
+                        .foregroundStyle(AppTheme.ColorToken.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Spacer()
+            }
+
+            Button {
+                router.navigate(to: .securitySettings)
+            } label: {
+                Label("Review security settings", systemImage: "lock.circle")
+            }
+            .buttonStyle(.secondaryApp)
+        }
         .padding(AppTheme.Spacing.large)
         .background(AppTheme.ColorToken.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
@@ -216,10 +251,6 @@ struct DashboardView: View {
             RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous)
                 .stroke(AppTheme.ColorToken.border, lineWidth: 1)
         )
-    }
-
-    private var expiringSoonCount: Int {
-        documents.filter { $0.status == .expiringSoon || $0.status == .expired }.count
     }
 
     private var quickActions: some View {
@@ -237,6 +268,27 @@ struct DashboardView: View {
                 Label("View Subscription Plan", systemImage: "crown")
             }
             .buttonStyle(.secondaryApp)
+        }
+    }
+
+    private func sectionHeader(title: String, systemImage: String) -> some View {
+        HStack(spacing: AppTheme.Spacing.small) {
+            Image(systemName: systemImage)
+                .foregroundStyle(AppTheme.ColorToken.primary)
+
+            Text(title)
+                .font(.title2.bold())
+                .foregroundStyle(AppTheme.ColorToken.primary)
+
+            Spacer()
+        }
+    }
+
+    private func togglePlan() {
+        if subscriptionService.state.isPro {
+            subscriptionService.downgradeToFree()
+        } else {
+            subscriptionService.upgradeToPro()
         }
     }
 }

@@ -27,7 +27,7 @@ struct MainTabView: View {
         case .dashboard:
             DashboardView()
         case .documents:
-            DocumentListPlaceholderView()
+            DocumentListView()
         case .expiring:
             ExpiringSoonPlaceholderView()
         case .categories:

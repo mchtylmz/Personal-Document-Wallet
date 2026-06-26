@@ -45,7 +45,7 @@
 		B10000000000000000000024 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000025 /* MainTabView.swift */; };
 		B10000000000000000000025 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000026 /* DashboardView.swift */; };
 		B10000000000000000000026 /* PlaceholderFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000027 /* PlaceholderFeatureView.swift */; };
-		B10000000000000000000027 /* DocumentListPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000028 /* DocumentListPlaceholderView.swift */; };
+		B10000000000000000000027 /* DocumentListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000028 /* DocumentListView.swift */; };
 		B10000000000000000000028 /* ExpiringSoonPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000029 /* ExpiringSoonPlaceholderView.swift */; };
 		B10000000000000000000029 /* CategoriesPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002A /* CategoriesPlaceholderView.swift */; };
 		B1000000000000000000002A /* ProfilePlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002B /* ProfilePlaceholderView.swift */; };
@@ -54,6 +54,14 @@
 		B1000000000000000000002D /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002E /* LoginView.swift */; };
 		B1000000000000000000002E /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002F /* RegisterView.swift */; };
 		B1000000000000000000002F /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000030 /* ForgotPasswordView.swift */; };
+		B10000000000000000000030 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000031 /* DashboardViewModel.swift */; };
+		B10000000000000000000031 /* DashboardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000032 /* DashboardComponents.swift */; };
+		B10000000000000000000032 /* AddDocumentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000033 /* AddDocumentViewModel.swift */; };
+		B10000000000000000000033 /* AddDocumentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000034 /* AddDocumentView.swift */; };
+		B10000000000000000000034 /* DocumentListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000035 /* DocumentListViewModel.swift */; };
+		B10000000000000000000035 /* DocumentDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000036 /* DocumentDetailViewModel.swift */; };
+		B10000000000000000000036 /* DocumentDetailSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000037 /* DocumentDetailSection.swift */; };
+		B10000000000000000000037 /* DocumentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000038 /* DocumentDetailView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -96,7 +104,7 @@
 		B20000000000000000000025 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		B20000000000000000000026 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		B20000000000000000000027 /* PlaceholderFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderFeatureView.swift; sourceTree = "<group>"; };
-		B20000000000000000000028 /* DocumentListPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentListPlaceholderView.swift; sourceTree = "<group>"; };
+		B20000000000000000000028 /* DocumentListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentListView.swift; sourceTree = "<group>"; };
 		B20000000000000000000029 /* ExpiringSoonPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpiringSoonPlaceholderView.swift; sourceTree = "<group>"; };
 		B2000000000000000000002A /* CategoriesPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesPlaceholderView.swift; sourceTree = "<group>"; };
 		B2000000000000000000002B /* ProfilePlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePlaceholderView.swift; sourceTree = "<group>"; };
@@ -105,6 +113,14 @@
 		B2000000000000000000002E /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		B2000000000000000000002F /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
 		B20000000000000000000030 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
+		B20000000000000000000031 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000032 /* DashboardComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardComponents.swift; sourceTree = "<group>"; };
+		B20000000000000000000033 /* AddDocumentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddDocumentViewModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000034 /* AddDocumentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddDocumentView.swift; sourceTree = "<group>"; };
+		B20000000000000000000035 /* DocumentListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentListViewModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000036 /* DocumentDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentDetailViewModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000037 /* DocumentDetailSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentDetailSection.swift; sourceTree = "<group>"; };
+		B20000000000000000000038 /* DocumentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -217,6 +233,8 @@
 			isa = PBXGroup;
 			children = (
 				B4000000000000000000000B /* Auth */,
+				B4000000000000000000001B /* Dashboard */,
+				B4000000000000000000001C /* Documents */,
 				B4000000000000000000000D /* Subscription */,
 			);
 			path = ViewModels;
@@ -316,6 +334,7 @@
 			isa = PBXGroup;
 			children = (
 				B20000000000000000000026 /* DashboardView.swift */,
+				B20000000000000000000032 /* DashboardComponents.swift */,
 			);
 			path = Dashboard;
 			sourceTree = "<group>";
@@ -331,7 +350,10 @@
 		B40000000000000000000016 /* Documents */ = {
 			isa = PBXGroup;
 			children = (
-				B20000000000000000000028 /* DocumentListPlaceholderView.swift */,
+				B20000000000000000000034 /* AddDocumentView.swift */,
+				B20000000000000000000037 /* DocumentDetailSection.swift */,
+				B20000000000000000000038 /* DocumentDetailView.swift */,
+				B20000000000000000000028 /* DocumentListView.swift */,
 			);
 			path = Documents;
 			sourceTree = "<group>";
@@ -370,6 +392,24 @@
 				B20000000000000000000030 /* ForgotPasswordView.swift */,
 			);
 			path = Auth;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000001B /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000031 /* DashboardViewModel.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000001C /* Documents */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000033 /* AddDocumentViewModel.swift */,
+				B20000000000000000000035 /* DocumentListViewModel.swift */,
+				B20000000000000000000036 /* DocumentDetailViewModel.swift */,
+			);
+			path = Documents;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -480,7 +520,7 @@
 				B10000000000000000000024 /* MainTabView.swift in Sources */,
 				B10000000000000000000025 /* DashboardView.swift in Sources */,
 				B10000000000000000000026 /* PlaceholderFeatureView.swift in Sources */,
-				B10000000000000000000027 /* DocumentListPlaceholderView.swift in Sources */,
+				B10000000000000000000027 /* DocumentListView.swift in Sources */,
 				B10000000000000000000028 /* ExpiringSoonPlaceholderView.swift in Sources */,
 				B10000000000000000000029 /* CategoriesPlaceholderView.swift in Sources */,
 				B1000000000000000000002A /* ProfilePlaceholderView.swift in Sources */,
@@ -489,6 +529,14 @@
 				B1000000000000000000002D /* LoginView.swift in Sources */,
 				B1000000000000000000002E /* RegisterView.swift in Sources */,
 				B1000000000000000000002F /* ForgotPasswordView.swift in Sources */,
+				B10000000000000000000030 /* DashboardViewModel.swift in Sources */,
+				B10000000000000000000031 /* DashboardComponents.swift in Sources */,
+				B10000000000000000000032 /* AddDocumentViewModel.swift in Sources */,
+				B10000000000000000000033 /* AddDocumentView.swift in Sources */,
+				B10000000000000000000034 /* DocumentListViewModel.swift in Sources */,
+				B10000000000000000000035 /* DocumentDetailViewModel.swift in Sources */,
+				B10000000000000000000036 /* DocumentDetailSection.swift in Sources */,
+				B10000000000000000000037 /* DocumentDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

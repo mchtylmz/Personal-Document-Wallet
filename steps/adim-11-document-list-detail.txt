@@ -13,3 +13,8 @@ Belge kartından detay ekranına geçiş çalışmalı. Kalan gün ve badge doğ
 Manuel test notları
 Normal, yaklaşan, geçmiş ve eksik bilgi belgeleriyle liste/detail davranışı test edilir.
 
+Durum
+Tamamlandı. DocumentListView, DocumentDetailView, DocumentDetailSection, DocumentListViewModel ve DocumentDetailViewModel eklendi. Liste SwiftData verisini native List içinde gösterir; kategori filtreleri, belge kartları, status badge, Free limit bilgisi, Add/Search toolbar aksiyonları, swipe delete ve detail route akışı çalışacak şekilde bağlandı. Detail ekranında açıklama, güvenli not, attachment placeholder, reminder durumu ve edit/delete placeholder aksiyonları görünür.
+
+Doğrulama
+swiftc parse kontrolü ve iOS Simulator hedefli Xcode build başarılı geçti.

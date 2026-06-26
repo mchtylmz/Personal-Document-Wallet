@@ -5,17 +5,9 @@ extension View {
         navigationDestination(for: AppRoute.self) { route in
             switch route {
             case .addDocument:
-                PlaceholderFeatureView(
-                    title: "Add Document",
-                    systemImage: "plus.circle.fill",
-                    message: "The native add document form is planned for Adim 10."
-                )
+                AddDocumentView()
             case .documentDetail(let documentID):
-                PlaceholderFeatureView(
-                    title: "Document Detail",
-                    systemImage: "doc.text.magnifyingglass",
-                    message: "Document detail routing is ready for \(documentID.uuidString.prefix(8))."
-                )
+                DocumentDetailView(documentID: documentID)
             case .search:
                 PlaceholderFeatureView(
                     title: "Search",
