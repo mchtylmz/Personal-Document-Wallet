@@ -124,7 +124,7 @@ private struct AnimatedSplashLogoMark: View {
             x: 0,
             y: isAssembled ? 18 : 8
         )
-        .accessibilityLabel("Personal Document Wallet animated logo")
+        .accessibilityLabel("Document Wallet animated logo")
     }
 
     private var backgroundLayer: some View {

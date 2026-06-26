@@ -1,6 +1,6 @@
 # Future PHP Backend Plan
 
-This document defines the future backend direction for Personal Document Wallet. No backend code is part of the current iOS-first phase.
+This document defines the future backend direction for Document Wallet. No backend code is part of the current iOS-first phase.
 
 ## Phase Boundary
 

@@ -1,8 +1,8 @@
-# Personal Document Wallet Store Açıklaması Taslağı
+# Document Wallet Store Açıklaması Taslağı
 
 ## Uygulama Adı
 
-Personal Document Wallet
+Document Wallet
 
 ## Alt Başlık
 
@@ -14,7 +14,7 @@ Pasaport, vize, sigorta, garanti, abonelik, fatura ve kişisel kayıtlarınızı
 
 ## Tam Açıklama
 
-Personal Document Wallet, önemli belge tarihlerini son ana kalmadan görünür tutmanıza yardımcı olur. Pasaport, vize, sigorta poliçesi, garanti belgesi, abonelik evrakı, fatura, sözleşme ve diğer kişisel kayıtları sade bir native iOS deneyimiyle takip etmek için planlanır.
+Document Wallet, önemli belge tarihlerini son ana kalmadan görünür tutmanıza yardımcı olur. Pasaport, vize, sigorta poliçesi, garanti belgesi, abonelik evrakı, fatura, sözleşme ve diğer kişisel kayıtları sade bir native iOS deneyimiyle takip etmek için planlanır.
 
 Uygulama; hangi belgenin geçerli olduğunu, hangisinin yakında süresinin dolacağını ve hangisinin dikkat istediğini hızlıca görmek isteyen kullanıcılar için tasarlanır. Belge detayları ekleyebilir, son geçerlilik tarihlerini inceleyebilir, kayıtları kategoriye göre gruplayabilir, belge listesinde arama yapabilir ve hatırlatma tercihlerini önizleyebilirsiniz.
 

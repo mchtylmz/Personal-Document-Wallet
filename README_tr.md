@@ -1,10 +1,10 @@
-# Personal Document Wallet
+# Document Wallet
 
-Proje adı: Personal Document Wallet
+Proje adı: Document Wallet
 
 Repository slug: personal-document-wallet
 
-Personal Document Wallet; pasaport, vize, sigorta, garanti belgesi, abonelik sözleşmesi, fatura ve kontrat gibi kişisel belgelerin son geçerlilik tarihlerini, açıklamalarını, güvenli notlarını ve hatırlatmalarını takip etmek için geliştirilen native iOS uygulamasıdır.
+Document Wallet; pasaport, vize, sigorta, garanti belgesi, abonelik sözleşmesi, fatura ve kontrat gibi kişisel belgelerin son geçerlilik tarihlerini, açıklamalarını, güvenli notlarını ve hatırlatmalarını takip etmek için geliştirilen native iOS uygulamasıdır.
 
 Bu proje şu anda mock giriş kullanır ve gerçek backend gerektirmez.
 

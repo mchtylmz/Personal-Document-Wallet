@@ -86,7 +86,7 @@ struct AppLogoMark: View {
                 .offset(x: size * 0.2, y: -size * 0.2)
         }
         .frame(width: size, height: size)
-        .accessibilityLabel("Personal Document Wallet logo")
+        .accessibilityLabel("Document Wallet logo")
     }
 }
 

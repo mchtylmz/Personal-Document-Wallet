@@ -1,10 +1,10 @@
-# Personal Document Wallet
+# Document Wallet
 
-Project name: Personal Document Wallet
+Project name: Document Wallet
 
 Repository slug: personal-document-wallet
 
-Personal Document Wallet is a native iOS app for tracking personal documents such as passports, visas, insurance policies, warranties, subscriptions, invoices, and contracts. The app focuses on expiration dates, reminders, secure notes, document status summaries, and a Free / Pro membership model.
+Document Wallet is a native iOS app for tracking personal documents such as passports, visas, insurance policies, warranties, subscriptions, invoices, and contracts. The app focuses on expiration dates, reminders, secure notes, document status summaries, and a Free / Pro membership model.
 
 This project currently uses mock login and does not require a real backend.
 

@@ -14,6 +14,8 @@ extension View {
                 SecureNotesView()
             case .subscription:
                 SubscriptionView()
+            case .appearance:
+                AppearanceView()
             case .securitySettings:
                 SecuritySettingsView()
             case .notificationSettings:

@@ -13,8 +13,9 @@ struct MainTabView: View {
                 }
                 .environment(tabRouter.router(for: tab))
                 .tabItem {
-                    Label(tab.title, systemImage: tab.systemImage)
+                    Image(systemName: tab.systemImage)
                 }
+                .accessibilityLabel(tab.title)
                 .tag(tab)
             }
         }

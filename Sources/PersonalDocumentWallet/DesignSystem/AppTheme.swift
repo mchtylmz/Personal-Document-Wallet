@@ -3,12 +3,20 @@ import SwiftUI
 enum AppTheme {
     enum ColorToken {
         // Keep color choices centralized so a future theme switch can replace tokens without rewriting screens.
-        static let primary = Color(red: 0.08, green: 0.32, blue: 0.68)
-        static let primarySoft = Color(red: 0.90, green: 0.96, blue: 1.0)
+        static var primary: Color {
+            AccentColorOption(rawValue: UserDefaults.standard.string(forKey: AppearanceSettings.currentAccentDefaultsKey) ?? "")?.color
+                ?? AccentColorOption.ocean.color
+        }
+
+        static var primarySoft: Color {
+            AccentColorOption(rawValue: UserDefaults.standard.string(forKey: AppearanceSettings.currentAccentDefaultsKey) ?? "")?.softColor
+                ?? AccentColorOption.ocean.softColor
+        }
+
         static let secondaryText = Color.secondary
-        static let cardBackground = Color.white
-        static let screenBackground = Color(red: 0.96, green: 0.985, blue: 1.0)
-        static let border = Color(red: 0.72, green: 0.82, blue: 0.93).opacity(0.7)
+        static let cardBackground = Color(uiColor: .secondarySystemBackground)
+        static let screenBackground = Color(uiColor: .systemGroupedBackground)
+        static let border = Color(uiColor: .separator).opacity(0.38)
         static let warning = Color(red: 0.92, green: 0.58, blue: 0.11)
         static let danger = Color(red: 0.78, green: 0.22, blue: 0.25)
         static let success = Color(red: 0.13, green: 0.62, blue: 0.42)

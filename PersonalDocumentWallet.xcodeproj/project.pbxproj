@@ -70,6 +70,8 @@
 		B1000000000000000000004B /* NotificationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000004C /* NotificationSettingsView.swift */; };
 		B1000000000000000000004C /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000004D /* SplashView.swift */; };
 		B1000000000000000000004D /* AppLogoMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000004E /* AppLogoMark.swift */; };
+		B1000000000000000000004E /* AppearanceSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000004F /* AppearanceSettings.swift */; };
+		B1000000000000000000004F /* AppearanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000050 /* AppearanceView.swift */; };
 		B1000000000000000000002A /* ProfilePlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002B /* ProfilePlaceholderView.swift */; };
 		B1000000000000000000002B /* AuthSupportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002C /* AuthSupportViews.swift */; };
 		B1000000000000000000002C /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002D /* OnboardingView.swift */; };
@@ -151,6 +153,8 @@
 		B2000000000000000000004C /* NotificationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsView.swift; sourceTree = "<group>"; };
 		B2000000000000000000004D /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		B2000000000000000000004E /* AppLogoMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogoMark.swift; sourceTree = "<group>"; };
+		B2000000000000000000004F /* AppearanceSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettings.swift; sourceTree = "<group>"; };
+		B20000000000000000000050 /* AppearanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceView.swift; sourceTree = "<group>"; };
 		B2000000000000000000002B /* ProfilePlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePlaceholderView.swift; sourceTree = "<group>"; };
 		B2000000000000000000002C /* AuthSupportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSupportViews.swift; sourceTree = "<group>"; };
 		B2000000000000000000002D /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
@@ -526,6 +530,7 @@
 		B40000000000000000000023 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				B2000000000000000000004F /* AppearanceSettings.swift */,
 				B20000000000000000000049 /* NotificationSettingsViewModel.swift */,
 				B20000000000000000000048 /* SecuritySettingsViewModel.swift */,
 			);
@@ -535,6 +540,7 @@
 		B40000000000000000000024 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				B20000000000000000000050 /* AppearanceView.swift */,
 				B2000000000000000000004C /* NotificationSettingsView.swift */,
 				B2000000000000000000004B /* SecuritySettingsView.swift */,
 				B2000000000000000000004A /* SettingsInfoRow.swift */,
@@ -689,6 +695,8 @@
 				B1000000000000000000004B /* NotificationSettingsView.swift in Sources */,
 				B1000000000000000000004C /* SplashView.swift in Sources */,
 				B1000000000000000000004D /* AppLogoMark.swift in Sources */,
+				B1000000000000000000004E /* AppearanceSettings.swift in Sources */,
+				B1000000000000000000004F /* AppearanceView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -819,7 +827,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Personal Document Wallet";
+				INFOPLIST_KEY_CFBundleDisplayName = "Document Wallet";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -848,7 +856,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Personal Document Wallet";
+				INFOPLIST_KEY_CFBundleDisplayName = "Document Wallet";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

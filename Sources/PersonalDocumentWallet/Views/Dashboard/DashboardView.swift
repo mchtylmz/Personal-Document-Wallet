@@ -20,16 +20,16 @@ struct DashboardView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.Spacing.xLarge) {
-                hero
+                summaryHeader
                 summaryMetrics
+                quickActions
                 expiringPreview
                 recentDocuments
-                quickActions
             }
             .padding(AppTheme.Spacing.xLarge)
         }
         .background(AppTheme.ColorToken.screenBackground)
-        .navigationTitle("Welcome")
+        .navigationTitle("Home")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -49,36 +49,22 @@ struct DashboardView: View {
         }
     }
 
-    private var hero: some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
-                    Text("Hi, \(viewModel.userName)")
-                        .font(.title2.bold())
-                        .foregroundStyle(AppTheme.ColorToken.primary)
-                        .fixedSize(horizontal: false, vertical: true)
+    private var summaryHeader: some View {
+        HStack(alignment: .center, spacing: AppTheme.Spacing.medium) {
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.xSmall) {
+                Text("Summary")
+                    .font(.title2.bold())
+                    .foregroundStyle(.primary)
 
-                    Text("\(viewModel.documentCount) local documents are ready. \(viewModel.expiringSoonCount) need attention soon.")
-                        .font(.body)
-                        .foregroundStyle(AppTheme.ColorToken.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Spacer(minLength: AppTheme.Spacing.medium)
+                Text(viewModel.expiringSoonCount > 0 ? "\(viewModel.expiringSoonCount) document needs attention soon" : "Everything looks calm")
+                    .font(.subheadline)
+                    .foregroundStyle(AppTheme.ColorToken.secondaryText)
             }
 
-            HStack(spacing: AppTheme.Spacing.small) {
-                PlanBadge(plan: viewModel.plan)
-                StatusBadge(status: viewModel.expiringSoonCount > 0 ? .expiringSoon : .secure)
-            }
+            Spacer()
+
+            PlanBadge(plan: viewModel.plan)
         }
-        .padding(AppTheme.Spacing.large)
-        .background(AppTheme.ColorToken.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous)
-                .stroke(AppTheme.ColorToken.border, lineWidth: 1)
-        )
     }
 
     private var summaryMetrics: some View {
@@ -153,7 +139,7 @@ struct DashboardView: View {
     }
 
     private var quickActions: some View {
-        VStack(spacing: AppTheme.Spacing.medium) {
+        HStack(spacing: AppTheme.Spacing.medium) {
             Button {
                 router.navigate(to: .addDocument)
             } label: {
@@ -162,9 +148,9 @@ struct DashboardView: View {
             .buttonStyle(.primaryApp)
 
             Button {
-                router.navigate(to: .subscription)
+                router.navigate(to: .search)
             } label: {
-                Label("View Subscription Plan", systemImage: "crown")
+                Label("Search", systemImage: "magnifyingglass")
             }
             .buttonStyle(.secondaryApp)
         }
@@ -176,7 +162,7 @@ struct DashboardView: View {
                 .foregroundStyle(AppTheme.ColorToken.primary)
 
             Text(title)
-                .font(.title2.bold())
+                .font(.headline.bold())
                 .foregroundStyle(AppTheme.ColorToken.primary)
 
             Spacer()

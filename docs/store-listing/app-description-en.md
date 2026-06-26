@@ -1,8 +1,8 @@
-# Personal Document Wallet Store Listing Draft
+# Document Wallet Store Listing Draft
 
 ## App Name
 
-Personal Document Wallet
+Document Wallet
 
 ## Subtitle
 
@@ -14,7 +14,7 @@ Track passports, visas, insurance, warranties, subscriptions, invoices, and pers
 
 ## Full Description
 
-Personal Document Wallet helps you keep important document dates visible before they become urgent. Track passports, visas, insurance policies, warranties, subscription paperwork, invoices, contracts, and other personal records from a clean native iOS experience.
+Document Wallet helps you keep important document dates visible before they become urgent. Track passports, visas, insurance policies, warranties, subscription paperwork, invoices, contracts, and other personal records from a clean native iOS experience.
 
 The app is designed for people who want a simple place to see what is valid, what is expiring soon, and what needs attention next. Add document details, review expiration dates, group records by category, search across your document list, and preview reminder preferences.
 

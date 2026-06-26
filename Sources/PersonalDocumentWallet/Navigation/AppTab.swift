@@ -12,7 +12,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .dashboard:
-            "Welcome"
+            "Home"
         case .documents:
             "Documents"
         case .expiring:
@@ -27,15 +27,15 @@ enum AppTab: String, CaseIterable, Identifiable {
     var systemImage: String {
         switch self {
         case .dashboard:
-            "house.fill"
+            "house"
         case .documents:
-            "doc.text.fill"
+            "doc.text"
         case .expiring:
-            "clock.badge.exclamationmark.fill"
+            "clock"
         case .categories:
-            "square.grid.2x2.fill"
+            "square.grid.2x2"
         case .profile:
-            "person.crop.circle.fill"
+            "person"
         }
     }
 }
