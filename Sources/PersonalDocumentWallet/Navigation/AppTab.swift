@@ -12,7 +12,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .dashboard:
-            "Dashboard"
+            "Welcome"
         case .documents:
             "Documents"
         case .expiring:

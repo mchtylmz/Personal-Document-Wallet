@@ -3,16 +3,16 @@ import SwiftUI
 enum AppTheme {
     enum ColorToken {
         // Keep color choices centralized so a future theme switch can replace tokens without rewriting screens.
-        static let primary = Color(red: 0.08, green: 0.28, blue: 0.63)
-        static let primarySoft = Color(red: 0.91, green: 0.96, blue: 1.0)
+        static let primary = Color(red: 0.08, green: 0.32, blue: 0.68)
+        static let primarySoft = Color(red: 0.90, green: 0.96, blue: 1.0)
         static let secondaryText = Color.secondary
         static let cardBackground = Color.white
-        static let screenBackground = Color(red: 0.97, green: 0.985, blue: 1.0)
-        static let border = Color(red: 0.78, green: 0.84, blue: 0.92).opacity(0.72)
-        static let warning = Color(red: 0.9, green: 0.58, blue: 0.08)
-        static let danger = Color(red: 0.82, green: 0.18, blue: 0.2)
-        static let success = Color(red: 0.08, green: 0.58, blue: 0.36)
-        static let pro = Color(red: 0.42, green: 0.34, blue: 0.88)
+        static let screenBackground = Color(red: 0.96, green: 0.985, blue: 1.0)
+        static let border = Color(red: 0.72, green: 0.82, blue: 0.93).opacity(0.7)
+        static let warning = Color(red: 0.92, green: 0.58, blue: 0.11)
+        static let danger = Color(red: 0.78, green: 0.22, blue: 0.25)
+        static let success = Color(red: 0.13, green: 0.62, blue: 0.42)
+        static let pro = Color(red: 0.42, green: 0.36, blue: 0.82)
     }
 
     enum Spacing {

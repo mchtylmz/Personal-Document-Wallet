@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct SplashView: View {
-    @State private var isAnimated = false
+    @State private var hasEntered = false
+    @State private var isExiting = false
 
     var body: some View {
         ZStack {
@@ -16,55 +17,30 @@ struct SplashView: View {
             )
             .ignoresSafeArea()
 
-            VStack(spacing: AppTheme.Spacing.xLarge) {
-                AppLogoMark(size: 124)
-                    .scaleEffect(isAnimated ? 1 : 0.82)
-                    .rotationEffect(.degrees(isAnimated ? 0 : -5))
-                    .opacity(isAnimated ? 1 : 0)
-                    .shadow(
-                        color: AppTheme.ColorToken.primary.opacity(0.14),
-                        radius: 24,
-                        x: 0,
-                        y: 18
-                    )
-
-                VStack(spacing: AppTheme.Spacing.small) {
-                    Text(AppInfo.displayName)
-                        .font(.title.bold())
-                        .foregroundStyle(AppTheme.ColorToken.primary)
-                        .multilineTextAlignment(.center)
-
-                    Text("Your documents, dates, and reminders in one calm place.")
-                        .font(.subheadline)
-                        .foregroundStyle(AppTheme.ColorToken.secondaryText)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .opacity(isAnimated ? 1 : 0)
-                .offset(y: isAnimated ? 0 : 14)
-
-                HStack(spacing: AppTheme.Spacing.small) {
-                    ForEach(0..<3, id: \.self) { index in
-                        Circle()
-                            .fill(AppTheme.ColorToken.primary.opacity(0.62))
-                            .frame(width: 7, height: 7)
-                            .scaleEffect(isAnimated ? 1 : 0.45)
-                            .animation(
-                                .easeInOut(duration: 0.82)
-                                    .repeatForever(autoreverses: true)
-                                    .delay(Double(index) * 0.16),
-                                value: isAnimated
-                            )
-                    }
-                }
-                .opacity(isAnimated ? 1 : 0)
-                .padding(.top, AppTheme.Spacing.small)
-            }
-            .padding(AppTheme.Spacing.xLarge)
+            AppLogoMark(size: 138)
+                .scaleEffect(isExiting ? 0.72 : (hasEntered ? 1 : 0.76))
+                .rotationEffect(.degrees(isExiting ? 8 : (hasEntered ? 0 : -7)))
+                .opacity(isExiting ? 0 : (hasEntered ? 1 : 0))
+                .offset(y: isExiting ? -34 : (hasEntered ? 0 : 18))
+                .shadow(
+                    color: AppTheme.ColorToken.primary.opacity(isExiting ? 0 : 0.16),
+                    radius: 26,
+                    x: 0,
+                    y: 18
+                )
+                .padding(AppTheme.Spacing.xLarge)
         }
         .onAppear {
             withAnimation(.spring(response: 0.72, dampingFraction: 0.78)) {
-                isAnimated = true
+                hasEntered = true
+            }
+
+            Task {
+                try? await Task.sleep(for: .milliseconds(1180))
+
+                withAnimation(.easeInOut(duration: 0.36)) {
+                    isExiting = true
+                }
             }
         }
     }

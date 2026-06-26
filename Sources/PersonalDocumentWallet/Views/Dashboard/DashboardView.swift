@@ -22,19 +22,14 @@ struct DashboardView: View {
             VStack(alignment: .leading, spacing: AppTheme.Spacing.xLarge) {
                 hero
                 summaryMetrics
-                categorySummary
                 expiringPreview
                 recentDocuments
-                securityCard
-                UpgradeCard(plan: viewModel.plan) {
-                    togglePlan()
-                }
                 quickActions
             }
             .padding(AppTheme.Spacing.xLarge)
         }
         .background(AppTheme.ColorToken.screenBackground)
-        .navigationTitle("Dashboard")
+        .navigationTitle("Welcome")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -58,12 +53,12 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
-                    Text("Welcome, \(viewModel.userName)")
-                        .font(.largeTitle.bold())
+                    Text("Hi, \(viewModel.userName)")
+                        .font(.title2.bold())
                         .foregroundStyle(AppTheme.ColorToken.primary)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    Text("Your important personal documents are tracked locally with demo data and mock account state.")
+                    Text("\(viewModel.documentCount) local documents are ready. \(viewModel.expiringSoonCount) need attention soon.")
                         .font(.body)
                         .foregroundStyle(AppTheme.ColorToken.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
@@ -74,7 +69,7 @@ struct DashboardView: View {
 
             HStack(spacing: AppTheme.Spacing.small) {
                 PlanBadge(plan: viewModel.plan)
-                StatusBadge(status: .secure)
+                StatusBadge(status: viewModel.expiringSoonCount > 0 ? .expiringSoon : .secure)
             }
         }
         .padding(AppTheme.Spacing.large)
@@ -87,79 +82,20 @@ struct DashboardView: View {
     }
 
     private var summaryMetrics: some View {
-        VStack(spacing: AppTheme.Spacing.medium) {
-            HStack(spacing: AppTheme.Spacing.medium) {
-                SummaryMetricCard(
-                    title: "Documents",
-                    value: "\(viewModel.documentCount)",
-                    systemImage: "doc.text.fill",
-                    tint: AppTheme.ColorToken.primary
-                )
+        HStack(spacing: AppTheme.Spacing.medium) {
+            SummaryMetricCard(
+                title: "Documents",
+                value: "\(viewModel.documentCount)",
+                systemImage: "doc.text.fill",
+                tint: AppTheme.ColorToken.primary
+            )
 
-                SummaryMetricCard(
-                    title: "Expiring",
-                    value: "\(viewModel.expiringSoonCount)",
-                    systemImage: "clock.badge.exclamationmark.fill",
-                    tint: AppTheme.ColorToken.warning
-                )
-            }
-
-            HStack(spacing: AppTheme.Spacing.medium) {
-                SummaryMetricCard(
-                    title: "Categories",
-                    value: "\(viewModel.categorySummaries.count)",
-                    systemImage: "square.grid.2x2.fill",
-                    tint: AppTheme.ColorToken.success
-                )
-
-                SummaryMetricCard(
-                    title: "Plan",
-                    value: viewModel.plan.rawValue,
-                    systemImage: viewModel.isPro ? "crown.fill" : "person.crop.circle",
-                    tint: viewModel.isPro ? AppTheme.ColorToken.pro : AppTheme.ColorToken.primary
-                )
-            }
-        }
-    }
-
-    private var categorySummary: some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            sectionHeader(title: "Category overview", systemImage: "square.grid.2x2.fill")
-
-            if viewModel.categorySummaries.isEmpty {
-                EmptyStateView(
-                    systemImage: "folder.badge.plus",
-                    title: "No categories yet",
-                    message: "Demo data will populate category summaries after local seeding."
-                )
-            } else {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: AppTheme.Spacing.medium)], spacing: AppTheme.Spacing.medium) {
-                    ForEach(viewModel.categorySummaries) { summary in
-                        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-                            Image(systemName: summary.category.systemImage)
-                                .font(.title3)
-                                .foregroundStyle(AppTheme.ColorToken.primary)
-
-                            Text(summary.category.rawValue)
-                                .font(.headline)
-                                .foregroundStyle(AppTheme.ColorToken.primary)
-                                .lineLimit(1)
-
-                            Text("\(summary.count) documents")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(AppTheme.ColorToken.secondaryText)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(AppTheme.Spacing.large)
-                        .background(AppTheme.ColorToken.cardBackground)
-                        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous)
-                                .stroke(AppTheme.ColorToken.border, lineWidth: 1)
-                        )
-                    }
-                }
-            }
+            SummaryMetricCard(
+                title: "Attention",
+                value: "\(viewModel.expiringSoonCount)",
+                systemImage: "clock.badge.exclamationmark.fill",
+                tint: viewModel.expiringSoonCount > 0 ? AppTheme.ColorToken.warning : AppTheme.ColorToken.success
+            )
         }
     }
 
@@ -214,43 +150,6 @@ struct DashboardView: View {
                 )
             }
         }
-    }
-
-    private var securityCard: some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            HStack(alignment: .top, spacing: AppTheme.Spacing.medium) {
-                Image(systemName: "lock.shield.fill")
-                    .font(.title2)
-                    .foregroundStyle(AppTheme.ColorToken.success)
-
-                VStack(alignment: .leading, spacing: AppTheme.Spacing.xSmall) {
-                    Text("Security status")
-                        .font(.headline)
-                        .foregroundStyle(AppTheme.ColorToken.primary)
-
-                    Text(viewModel.securitySummary)
-                        .font(.subheadline)
-                        .foregroundStyle(AppTheme.ColorToken.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Spacer()
-            }
-
-            Button {
-                router.navigate(to: .securitySettings)
-            } label: {
-                Label("Review security settings", systemImage: "lock.circle")
-            }
-            .buttonStyle(.secondaryApp)
-        }
-        .padding(AppTheme.Spacing.large)
-        .background(AppTheme.ColorToken.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous)
-                .stroke(AppTheme.ColorToken.border, lineWidth: 1)
-        )
     }
 
     private var quickActions: some View {
