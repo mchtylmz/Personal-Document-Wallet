@@ -5,7 +5,7 @@ Yapılacak dosyalar
 DesignSystem klasörü, renk tokenları, typography helperları, button stilleri, badge componentleri, card componentleri ve preview örnekleri.
 
 Teknik kararlar
-Lacivert ana renk, gri destek rengi, beyaz/system background, amber uyarı, kırmızı danger, yeşil güvenli durum ve premium mavi/mor Pro vurgusu kullanılacak.
+Açık renkli, ferah ve kullanıma teşvik eden bir görsel yön kullanılacak. Ana renk güven veren canlı mavi/lacivert ekseninde kalacak; zemin açık beyaz-açık mavi, kartlar beyaz, destek rengi yumuşak gri/mavi, amber uyarı, kırmızı danger, yeşil güvenli durum ve premium mavi/mor Pro vurgusu kullanılacak. Renkler AppTheme tokenlarında merkezi tutulacak; ileride renk değişikliği, tema seçimi veya dark mode desteği eklenirse ekranlar tek tek yeniden yazılmadan uyarlanabilecek.
 
 Kabul kriterleri
 PrimaryButton, SecondaryButton, DocumentCard, StatusBadge, PlanBadge ve EmptyStateView componentleri planla uyumlu görünmeli. Dark mode ve Dynamic Type kırılmamalı.
