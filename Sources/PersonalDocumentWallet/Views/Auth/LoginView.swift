@@ -16,7 +16,6 @@ struct LoginView: View {
 
                     form
                     demoInfo
-                    navigationLinks
                 }
                 .padding(AppTheme.Spacing.xLarge)
             }
@@ -67,6 +66,8 @@ struct LoginView: View {
             }
             .buttonStyle(.primaryApp)
             .disabled(viewModel?.isSubmitting == true)
+
+            socialLoginPlaceholders
         }
     }
 
@@ -78,22 +79,34 @@ struct LoginView: View {
         )
     }
 
-    private var navigationLinks: some View {
-        VStack(spacing: AppTheme.Spacing.medium) {
-            NavigationLink {
-                ForgotPasswordView()
-            } label: {
-                Label("Forgot password", systemImage: "questionmark.circle")
-            }
-            .buttonStyle(.secondaryApp)
-
-            NavigationLink {
-                RegisterView()
-            } label: {
-                Label("Create Free account", systemImage: "person.badge.plus")
-            }
-            .buttonStyle(.secondaryApp)
+    private var socialLoginPlaceholders: some View {
+        HStack(spacing: AppTheme.Spacing.medium) {
+            socialLoginButton(systemImage: "apple.logo", accessibilityLabel: "Continue with Apple")
+            socialLoginButton(systemImage: "g.circle.fill", accessibilityLabel: "Continue with Google")
+            socialLoginButton(systemImage: "globe", accessibilityLabel: "Continue with Web")
         }
+        .padding(.top, AppTheme.Spacing.small)
+    }
+
+    private func socialLoginButton(systemImage: String, accessibilityLabel: String) -> some View {
+        Button {
+            // Placeholder for future social authentication wiring.
+        } label: {
+            Image(systemName: systemImage)
+                .font(.title3.weight(.semibold))
+                .frame(maxWidth: .infinity)
+                .frame(height: 52)
+                .foregroundStyle(AppTheme.ColorToken.primary)
+                .background(AppTheme.ColorToken.cardBackground)
+                .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.medium, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: AppTheme.Radius.medium, style: .continuous)
+                        .stroke(AppTheme.ColorToken.border, lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(accessibilityLabel)
+        .accessibilityHint("Placeholder button. Social login will be connected later.")
     }
 
     private var emailBinding: Binding<String> {
