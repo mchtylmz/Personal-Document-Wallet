@@ -51,11 +51,6 @@ struct DocumentListView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            Text("All documents")
-                .font(.largeTitle.bold())
-                .foregroundStyle(AppTheme.ColorToken.primary)
-                .fixedSize(horizontal: false, vertical: true)
-
             HStack(spacing: AppTheme.Spacing.small) {
                 StatusBadge(status: .valid)
 

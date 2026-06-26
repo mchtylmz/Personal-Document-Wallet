@@ -15,6 +15,6 @@ Planned screenshot files:
 - secure-notes.png
 - subscription.png
 - security-settings.png
+- notification-settings.png
 
-Real screenshots will be captured after the native iOS screens are implemented.
-
+Real screenshots will be captured after the native iOS screens are visually reviewed in the simulator.

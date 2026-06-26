@@ -7,12 +7,7 @@ struct AuthHeroView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
-            Image(systemName: systemImage)
-                .font(.largeTitle)
-                .foregroundStyle(.white)
-                .frame(width: 64, height: 64)
-                .background(AppTheme.ColorToken.primary)
-                .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
+            AppLogoMark(size: 68)
 
             VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
                 Text(title)

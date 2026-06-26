@@ -13,3 +13,8 @@ Kategori seçimi listeyi filtrelemeli. SearchView hızlı sonuç göstermeli. Ge
 Manuel test notları
 Her kategori, boş kategori, arama sonucu yok, açıklama ile arama ve not ile arama senaryoları denenir.
 
+Durum
+Tamamlandı. CategoriesView, CategoryChip, CategorySummaryCard, CategoriesViewModel, SearchView ve SearchViewModel eklendi. Kategori ekranı SwiftData belgelerini kategoriye göre sayar, acil belge özetini gösterir ve seçili kategorinin belgelerini kartlarla listeler. SearchView belge adı, kategori, açıklama ve güvenli not alanlarında hızlı arama yapar; gelişmiş arama Pro adayı olarak etiketlenir.
+
+Doğrulama
+swiftc parse kontrolü ve iOS Simulator hedefli Xcode build başarılı geçti.

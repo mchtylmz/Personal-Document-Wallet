@@ -13,3 +13,8 @@ Free kullanıcı Pro kilit ekranı görmeli. Pro state'te demo güvenli not kart
 Manuel test notları
 Free/Pro state geçişi, boş güvenli not listesi, uzun not metni ve dark mode kontrol edilir.
 
+Durum
+Tamamlandı. SecureNotesView, SecureNotesViewModel, SecureNoteCard, SecureNoteLockView ve SecurityDisclaimerView eklendi. Free kullanıcı mock Pro kilit ekranı ve yükseltme aksiyonu görür; Pro state'te güvenli not içeren belgeler kartlar halinde listelenir ve karttan belge detayına geçilir. PIN/biometric, encryption ve gerçek güvenli saklama özelliklerinin bu fazda aktif olmadığı açıkça belirtilir.
+
+Doğrulama
+swiftc parse kontrolü ve iOS Simulator hedefli Xcode build başarılı geçti.

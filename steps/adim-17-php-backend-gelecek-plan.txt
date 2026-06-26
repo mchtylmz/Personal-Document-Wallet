@@ -13,3 +13,8 @@ Backend kodu oluşmamalı. iOS mock servislerinin gelecekte PHP API ile değişt
 Manuel test notları
 Dosya ağacında PHP dosyası olmadığı kontrol edilir. API başlıklarının PLAN.md içinde bulunduğu doğrulanır.
 
+Durum
+Tamamlandı. docs/backend-plan.md eklendi. PLAN.md backend entegrasyon hazırlığı, PHP mimari stratejisi, endpoint adayları, veritabanı tablo adayları ve token/session yaklaşımıyla genişletildi. README.md ve README_tr.md içine gelecek backend planı referansı eklendi. Backend kodu veya PHP dosyası oluşturulmadı.
+
+Doğrulama
+PHP dosyası olmadığı, backend plan dokümanının bulunduğu ve zorunlu backend başlıklarının PLAN.md ile docs/backend-plan.md içinde yer aldığı kontrol edildi.

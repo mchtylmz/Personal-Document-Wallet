@@ -13,3 +13,8 @@ README.md İngilizce, README_tr.md Türkçe olmalı. Demo login bilgileri ve Lin
 Manuel test notları
 README içerikleri gözden geçirilir. Linkler, demo bilgiler ve Docker açıklamaları kontrol edilir.
 
+Durum
+Tamamlandı. README.md ve README_tr.md mevcut iOS kapsamı, mock servisler, demo giriş, local-first gizlilik, gelecek backend planı, Xcode çalıştırma, terminal build kontrolü, screenshot placeholder yolları, dokümantasyon haritası ve Docker sınırlamasıyla genişletildi. docs/screenshots/README.md içine notification-settings placeholder yolu eklendi.
+
+Doğrulama
+README içerikleri, demo bilgiler, LinkedIn linki, backend plan referansı, screenshot placeholder yolları ve Docker açıklamaları kontrol edildi.

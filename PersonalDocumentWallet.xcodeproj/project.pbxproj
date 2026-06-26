@@ -46,8 +46,30 @@
 		B10000000000000000000025 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000026 /* DashboardView.swift */; };
 		B10000000000000000000026 /* PlaceholderFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000027 /* PlaceholderFeatureView.swift */; };
 		B10000000000000000000027 /* DocumentListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000028 /* DocumentListView.swift */; };
-		B10000000000000000000028 /* ExpiringSoonPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000029 /* ExpiringSoonPlaceholderView.swift */; };
-		B10000000000000000000029 /* CategoriesPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002A /* CategoriesPlaceholderView.swift */; };
+		B10000000000000000000028 /* ExpiringSoonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000029 /* ExpiringSoonView.swift */; };
+		B10000000000000000000038 /* ExpiringSoonViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000039 /* ExpiringSoonViewModel.swift */; };
+		B10000000000000000000039 /* ExpiringSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000003A /* ExpiringSectionView.swift */; };
+		B10000000000000000000029 /* CategoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002A /* CategoriesView.swift */; };
+		B1000000000000000000003A /* CategoriesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000003B /* CategoriesViewModel.swift */; };
+		B1000000000000000000003B /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000003C /* SearchViewModel.swift */; };
+		B1000000000000000000003C /* CategoryChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000003D /* CategoryChip.swift */; };
+		B1000000000000000000003D /* CategorySummaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000003E /* CategorySummaryCard.swift */; };
+		B1000000000000000000003E /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000003F /* SearchView.swift */; };
+		B1000000000000000000003F /* SecureNotesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000040 /* SecureNotesViewModel.swift */; };
+		B10000000000000000000040 /* SecureNoteCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000041 /* SecureNoteCard.swift */; };
+		B10000000000000000000041 /* SecureNoteLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000042 /* SecureNoteLockView.swift */; };
+		B10000000000000000000042 /* SecurityDisclaimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000043 /* SecurityDisclaimerView.swift */; };
+		B10000000000000000000043 /* SecureNotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000044 /* SecureNotesView.swift */; };
+		B10000000000000000000044 /* PaywallFeatureRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000045 /* PaywallFeatureRow.swift */; };
+		B10000000000000000000045 /* MockUpgradeButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000046 /* MockUpgradeButton.swift */; };
+		B10000000000000000000046 /* PlanComparisonCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000047 /* PlanComparisonCard.swift */; };
+		B10000000000000000000047 /* SecuritySettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000048 /* SecuritySettingsViewModel.swift */; };
+		B10000000000000000000048 /* NotificationSettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000049 /* NotificationSettingsViewModel.swift */; };
+		B10000000000000000000049 /* SettingsInfoRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000004A /* SettingsInfoRow.swift */; };
+		B1000000000000000000004A /* SecuritySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000004B /* SecuritySettingsView.swift */; };
+		B1000000000000000000004B /* NotificationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000004C /* NotificationSettingsView.swift */; };
+		B1000000000000000000004C /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000004D /* SplashView.swift */; };
+		B1000000000000000000004D /* AppLogoMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000004E /* AppLogoMark.swift */; };
 		B1000000000000000000002A /* ProfilePlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002B /* ProfilePlaceholderView.swift */; };
 		B1000000000000000000002B /* AuthSupportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002C /* AuthSupportViews.swift */; };
 		B1000000000000000000002C /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000002D /* OnboardingView.swift */; };
@@ -105,8 +127,30 @@
 		B20000000000000000000026 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		B20000000000000000000027 /* PlaceholderFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderFeatureView.swift; sourceTree = "<group>"; };
 		B20000000000000000000028 /* DocumentListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentListView.swift; sourceTree = "<group>"; };
-		B20000000000000000000029 /* ExpiringSoonPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpiringSoonPlaceholderView.swift; sourceTree = "<group>"; };
-		B2000000000000000000002A /* CategoriesPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesPlaceholderView.swift; sourceTree = "<group>"; };
+		B20000000000000000000029 /* ExpiringSoonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpiringSoonView.swift; sourceTree = "<group>"; };
+		B20000000000000000000039 /* ExpiringSoonViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpiringSoonViewModel.swift; sourceTree = "<group>"; };
+		B2000000000000000000003A /* ExpiringSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpiringSectionView.swift; sourceTree = "<group>"; };
+		B2000000000000000000002A /* CategoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesView.swift; sourceTree = "<group>"; };
+		B2000000000000000000003B /* CategoriesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesViewModel.swift; sourceTree = "<group>"; };
+		B2000000000000000000003C /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
+		B2000000000000000000003D /* CategoryChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryChip.swift; sourceTree = "<group>"; };
+		B2000000000000000000003E /* CategorySummaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategorySummaryCard.swift; sourceTree = "<group>"; };
+		B2000000000000000000003F /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		B20000000000000000000040 /* SecureNotesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureNotesViewModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000041 /* SecureNoteCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureNoteCard.swift; sourceTree = "<group>"; };
+		B20000000000000000000042 /* SecureNoteLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureNoteLockView.swift; sourceTree = "<group>"; };
+		B20000000000000000000043 /* SecurityDisclaimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityDisclaimerView.swift; sourceTree = "<group>"; };
+		B20000000000000000000044 /* SecureNotesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureNotesView.swift; sourceTree = "<group>"; };
+		B20000000000000000000045 /* PaywallFeatureRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallFeatureRow.swift; sourceTree = "<group>"; };
+		B20000000000000000000046 /* MockUpgradeButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockUpgradeButton.swift; sourceTree = "<group>"; };
+		B20000000000000000000047 /* PlanComparisonCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanComparisonCard.swift; sourceTree = "<group>"; };
+		B20000000000000000000048 /* SecuritySettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecuritySettingsViewModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000049 /* NotificationSettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsViewModel.swift; sourceTree = "<group>"; };
+		B2000000000000000000004A /* SettingsInfoRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsInfoRow.swift; sourceTree = "<group>"; };
+		B2000000000000000000004B /* SecuritySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecuritySettingsView.swift; sourceTree = "<group>"; };
+		B2000000000000000000004C /* NotificationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsView.swift; sourceTree = "<group>"; };
+		B2000000000000000000004D /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		B2000000000000000000004E /* AppLogoMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogoMark.swift; sourceTree = "<group>"; };
 		B2000000000000000000002B /* ProfilePlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePlaceholderView.swift; sourceTree = "<group>"; };
 		B2000000000000000000002C /* AuthSupportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSupportViews.swift; sourceTree = "<group>"; };
 		B2000000000000000000002D /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
@@ -174,6 +218,7 @@
 			children = (
 				B20000000000000000000001 /* PersonalDocumentWalletApp.swift */,
 				B20000000000000000000002 /* RootView.swift */,
+				B2000000000000000000004D /* SplashView.swift */,
 				B20000000000000000000003 /* AppInfo.swift */,
 			);
 			path = App;
@@ -191,6 +236,7 @@
 			isa = PBXGroup;
 			children = (
 				B20000000000000000000006 /* AppTheme.swift */,
+				B2000000000000000000004E /* AppLogoMark.swift */,
 				B20000000000000000000007 /* AppButtonStyles.swift */,
 				B20000000000000000000008 /* StatusBadge.swift */,
 				B20000000000000000000009 /* PlanBadge.swift */,
@@ -235,6 +281,11 @@
 				B4000000000000000000000B /* Auth */,
 				B4000000000000000000001B /* Dashboard */,
 				B4000000000000000000001C /* Documents */,
+				B4000000000000000000001D /* Expiring */,
+				B4000000000000000000001E /* Categories */,
+				B4000000000000000000001F /* Search */,
+				B40000000000000000000021 /* SecureNotes */,
+				B40000000000000000000023 /* Settings */,
 				B4000000000000000000000D /* Subscription */,
 			);
 			path = ViewModels;
@@ -277,6 +328,9 @@
 				B40000000000000000000016 /* Documents */,
 				B40000000000000000000017 /* Expiring */,
 				B40000000000000000000018 /* Categories */,
+				B40000000000000000000020 /* Search */,
+				B40000000000000000000022 /* SecureNotes */,
+				B40000000000000000000024 /* Settings */,
 				B40000000000000000000019 /* Profile */,
 				B40000000000000000000015 /* Shared */,
 				B4000000000000000000000F /* Subscription */,
@@ -287,6 +341,9 @@
 		B4000000000000000000000F /* Subscription */ = {
 			isa = PBXGroup;
 			children = (
+				B20000000000000000000046 /* MockUpgradeButton.swift */,
+				B20000000000000000000045 /* PaywallFeatureRow.swift */,
+				B20000000000000000000047 /* PlanComparisonCard.swift */,
 				B2000000000000000000001A /* ProLockView.swift */,
 				B2000000000000000000001B /* SubscriptionView.swift */,
 			);
@@ -361,7 +418,8 @@
 		B40000000000000000000017 /* Expiring */ = {
 			isa = PBXGroup;
 			children = (
-				B20000000000000000000029 /* ExpiringSoonPlaceholderView.swift */,
+				B2000000000000000000003A /* ExpiringSectionView.swift */,
+				B20000000000000000000029 /* ExpiringSoonView.swift */,
 			);
 			path = Expiring;
 			sourceTree = "<group>";
@@ -369,7 +427,9 @@
 		B40000000000000000000018 /* Categories */ = {
 			isa = PBXGroup;
 			children = (
-				B2000000000000000000002A /* CategoriesPlaceholderView.swift */,
+				B2000000000000000000003D /* CategoryChip.swift */,
+				B2000000000000000000003E /* CategorySummaryCard.swift */,
+				B2000000000000000000002A /* CategoriesView.swift */,
 			);
 			path = Categories;
 			sourceTree = "<group>";
@@ -410,6 +470,76 @@
 				B20000000000000000000036 /* DocumentDetailViewModel.swift */,
 			);
 			path = Documents;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000001D /* Expiring */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000039 /* ExpiringSoonViewModel.swift */,
+			);
+			path = Expiring;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000001E /* Categories */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000003B /* CategoriesViewModel.swift */,
+			);
+			path = Categories;
+			sourceTree = "<group>";
+		};
+		B4000000000000000000001F /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000003C /* SearchViewModel.swift */,
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000020 /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000003F /* SearchView.swift */,
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000021 /* SecureNotes */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000040 /* SecureNotesViewModel.swift */,
+			);
+			path = SecureNotes;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000022 /* SecureNotes */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000041 /* SecureNoteCard.swift */,
+				B20000000000000000000042 /* SecureNoteLockView.swift */,
+				B20000000000000000000043 /* SecurityDisclaimerView.swift */,
+				B20000000000000000000044 /* SecureNotesView.swift */,
+			);
+			path = SecureNotes;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000023 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000049 /* NotificationSettingsViewModel.swift */,
+				B20000000000000000000048 /* SecuritySettingsViewModel.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000024 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000004C /* NotificationSettingsView.swift */,
+				B2000000000000000000004B /* SecuritySettingsView.swift */,
+				B2000000000000000000004A /* SettingsInfoRow.swift */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -521,8 +651,8 @@
 				B10000000000000000000025 /* DashboardView.swift in Sources */,
 				B10000000000000000000026 /* PlaceholderFeatureView.swift in Sources */,
 				B10000000000000000000027 /* DocumentListView.swift in Sources */,
-				B10000000000000000000028 /* ExpiringSoonPlaceholderView.swift in Sources */,
-				B10000000000000000000029 /* CategoriesPlaceholderView.swift in Sources */,
+				B10000000000000000000028 /* ExpiringSoonView.swift in Sources */,
+				B10000000000000000000029 /* CategoriesView.swift in Sources */,
 				B1000000000000000000002A /* ProfilePlaceholderView.swift in Sources */,
 				B1000000000000000000002B /* AuthSupportViews.swift in Sources */,
 				B1000000000000000000002C /* OnboardingView.swift in Sources */,
@@ -537,6 +667,28 @@
 				B10000000000000000000035 /* DocumentDetailViewModel.swift in Sources */,
 				B10000000000000000000036 /* DocumentDetailSection.swift in Sources */,
 				B10000000000000000000037 /* DocumentDetailView.swift in Sources */,
+				B10000000000000000000038 /* ExpiringSoonViewModel.swift in Sources */,
+				B10000000000000000000039 /* ExpiringSectionView.swift in Sources */,
+				B1000000000000000000003A /* CategoriesViewModel.swift in Sources */,
+				B1000000000000000000003B /* SearchViewModel.swift in Sources */,
+				B1000000000000000000003C /* CategoryChip.swift in Sources */,
+				B1000000000000000000003D /* CategorySummaryCard.swift in Sources */,
+				B1000000000000000000003E /* SearchView.swift in Sources */,
+				B1000000000000000000003F /* SecureNotesViewModel.swift in Sources */,
+				B10000000000000000000040 /* SecureNoteCard.swift in Sources */,
+				B10000000000000000000041 /* SecureNoteLockView.swift in Sources */,
+				B10000000000000000000042 /* SecurityDisclaimerView.swift in Sources */,
+				B10000000000000000000043 /* SecureNotesView.swift in Sources */,
+				B10000000000000000000044 /* PaywallFeatureRow.swift in Sources */,
+				B10000000000000000000045 /* MockUpgradeButton.swift in Sources */,
+				B10000000000000000000046 /* PlanComparisonCard.swift in Sources */,
+				B10000000000000000000047 /* SecuritySettingsViewModel.swift in Sources */,
+				B10000000000000000000048 /* NotificationSettingsViewModel.swift in Sources */,
+				B10000000000000000000049 /* SettingsInfoRow.swift in Sources */,
+				B1000000000000000000004A /* SecuritySettingsView.swift in Sources */,
+				B1000000000000000000004B /* NotificationSettingsView.swift in Sources */,
+				B1000000000000000000004C /* SplashView.swift in Sources */,
+				B1000000000000000000004D /* AppLogoMark.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

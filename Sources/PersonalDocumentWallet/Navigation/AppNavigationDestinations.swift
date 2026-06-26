@@ -9,31 +9,15 @@ extension View {
             case .documentDetail(let documentID):
                 DocumentDetailView(documentID: documentID)
             case .search:
-                PlaceholderFeatureView(
-                    title: "Search",
-                    systemImage: "magnifyingglass",
-                    message: "Search routing is ready for the categories and search step."
-                )
+                SearchView()
             case .secureNotes:
-                PlaceholderFeatureView(
-                    title: "Secure Notes",
-                    systemImage: "lock.shield.fill",
-                    message: "Secure notes are planned as a Pro-aware screen."
-                )
+                SecureNotesView()
             case .subscription:
                 SubscriptionView()
             case .securitySettings:
-                PlaceholderFeatureView(
-                    title: "Security Settings",
-                    systemImage: "lock.circle.fill",
-                    message: "PIN and biometric placeholders will live here."
-                )
+                SecuritySettingsView()
             case .notificationSettings:
-                PlaceholderFeatureView(
-                    title: "Notification Settings",
-                    systemImage: "bell.badge.fill",
-                    message: "UserNotifications reminder preferences will live here."
-                )
+                NotificationSettingsView()
             case .about:
                 PlaceholderFeatureView(
                     title: "About",

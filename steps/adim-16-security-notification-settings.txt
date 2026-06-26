@@ -13,3 +13,8 @@ Ayar satırları native List/Form yapısıyla görünmeli. Placeholder özellikl
 Manuel test notları
 Toggle davranışları, açıklama metinleri, Free/Pro farkları ve notification permission placeholder kontrol edilir.
 
+Durum
+Tamamlandı. SecuritySettingsView, NotificationSettingsView, SecuritySettingsViewModel, NotificationSettingsViewModel ve SettingsInfoRow eklendi. Güvenlik ekranı local-first veri notu, PIN/biometric placeholder, private files uyarısı ve export/backup gelecek bilgisini gösterir. Bildirim ekranı 7, 15 ve 30 gün hatırlatma tercihlerini, UserNotifications permission placeholder açıklamasını ve Free/Pro reminder ayrımını gösterir.
+
+Doğrulama
+swiftc parse kontrolü ve iOS Simulator hedefli Xcode build başarılı geçti.
