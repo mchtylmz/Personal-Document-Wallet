@@ -58,15 +58,19 @@ Bu proje React Native, Expo veya web tabanlı hibrit yapı kullanmaz.
 xcodebuild -project PersonalDocumentWallet.xcodeproj -scheme PersonalDocumentWallet -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /private/tmp/personal-document-wallet-derived CODE_SIGNING_ALLOWED=NO build
 ```
 
-## Ekran Görüntüsü Placeholder Yolları
+## Ekran Görüntüleri
+
+![Ana ekran](docs/screenshots/dashboard.png)
+
+![Belge detay](docs/screenshots/document-detail.png)
+
+## Kalan Ekran Görüntüsü Placeholder Yolları
 
 - docs/screenshots/onboarding.png
 - docs/screenshots/login.png
 - docs/screenshots/register.png
-- docs/screenshots/dashboard.png
 - docs/screenshots/add-document.png
 - docs/screenshots/document-list.png
-- docs/screenshots/document-detail.png
 - docs/screenshots/expiring-soon.png
 - docs/screenshots/secure-notes.png
 - docs/screenshots/subscription.png

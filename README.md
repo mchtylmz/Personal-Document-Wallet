@@ -58,15 +58,19 @@ The project does not use React Native, Expo, or a web-based hybrid stack.
 xcodebuild -project PersonalDocumentWallet.xcodeproj -scheme PersonalDocumentWallet -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /private/tmp/personal-document-wallet-derived CODE_SIGNING_ALLOWED=NO build
 ```
 
-## Screenshot Placeholders
+## Screenshots
+
+![Home dashboard](docs/screenshots/dashboard.png)
+
+![Document detail](docs/screenshots/document-detail.png)
+
+## Remaining Screenshot Placeholders
 
 - docs/screenshots/onboarding.png
 - docs/screenshots/login.png
 - docs/screenshots/register.png
-- docs/screenshots/dashboard.png
 - docs/screenshots/add-document.png
 - docs/screenshots/document-list.png
-- docs/screenshots/document-detail.png
 - docs/screenshots/expiring-soon.png
 - docs/screenshots/secure-notes.png
 - docs/screenshots/subscription.png

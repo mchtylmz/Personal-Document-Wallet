@@ -29,6 +29,64 @@ struct SummaryMetricCard: View {
             RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous)
                 .stroke(AppTheme.ColorToken.border, lineWidth: 1)
         )
+        .shadow(color: AppTheme.Shadow.cardColor, radius: 8, y: 4)
+    }
+}
+
+struct HomeStatusPill: View {
+    let title: String
+    let systemImage: String
+    let tint: Color
+
+    var body: some View {
+        Label(title, systemImage: systemImage)
+            .font(.caption.weight(.bold))
+            .foregroundStyle(tint)
+            .padding(.horizontal, AppTheme.Spacing.medium)
+            .padding(.vertical, AppTheme.Spacing.small)
+            .background(tint.opacity(0.1))
+            .clipShape(Capsule())
+    }
+}
+
+struct HomeActionTile: View {
+    let title: String
+    let subtitle: String
+    let systemImage: String
+    let tint: Color
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
+                Image(systemName: systemImage)
+                    .font(.headline.weight(.bold))
+                    .foregroundStyle(tint)
+                    .frame(width: 42, height: 42)
+                    .background(tint.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.medium, style: .continuous))
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .font(.headline.bold())
+                        .foregroundStyle(.primary)
+
+                    Text(subtitle)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(AppTheme.ColorToken.secondaryText)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(AppTheme.Spacing.large)
+            .background(AppTheme.ColorToken.cardBackground)
+            .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous)
+                    .stroke(tint.opacity(0.18), lineWidth: 1)
+            )
+            .shadow(color: AppTheme.Shadow.cardColor, radius: 8, y: 4)
+        }
+        .buttonStyle(.plain)
     }
 }
 

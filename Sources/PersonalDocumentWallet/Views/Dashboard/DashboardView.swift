@@ -20,7 +20,7 @@ struct DashboardView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.Spacing.xLarge) {
-                summaryHeader
+                homeOverviewCard
                 summaryMetrics
                 quickActions
                 expiringPreview
@@ -49,22 +49,63 @@ struct DashboardView: View {
         }
     }
 
-    private var summaryHeader: some View {
-        HStack(alignment: .center, spacing: AppTheme.Spacing.medium) {
-            VStack(alignment: .leading, spacing: AppTheme.Spacing.xSmall) {
-                Text("Summary")
-                    .font(.title2.bold())
-                    .foregroundStyle(.primary)
+    private var homeOverviewCard: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
+            HStack(alignment: .top, spacing: AppTheme.Spacing.medium) {
+                VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
+                    Text("Home")
+                        .font(.largeTitle.bold())
+                        .foregroundStyle(.primary)
 
-                Text(viewModel.expiringSoonCount > 0 ? "\(viewModel.expiringSoonCount) document needs attention soon" : "Everything looks calm")
-                    .font(.subheadline)
-                    .foregroundStyle(AppTheme.ColorToken.secondaryText)
+                    Text(viewModel.expiringSoonCount > 0 ? "\(viewModel.expiringSoonCount) document needs attention soon" : "Your wallet looks calm today")
+                        .font(.body)
+                        .foregroundStyle(AppTheme.ColorToken.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Spacer()
+
+                Image(systemName: viewModel.expiringSoonCount > 0 ? "bell.badge.fill" : "checkmark.seal.fill")
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(viewModel.expiringSoonCount > 0 ? AppTheme.ColorToken.warning : AppTheme.ColorToken.success)
+                    .frame(width: 54, height: 54)
+                    .background((viewModel.expiringSoonCount > 0 ? AppTheme.ColorToken.warning : AppTheme.ColorToken.success).opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
             }
 
-            Spacer()
+            HStack(spacing: AppTheme.Spacing.small) {
+                PlanBadge(plan: viewModel.plan)
 
-            PlanBadge(plan: viewModel.plan)
+                HomeStatusPill(
+                    title: "\(viewModel.documentCount) docs",
+                    systemImage: "doc.text.fill",
+                    tint: AppTheme.ColorToken.primary
+                )
+
+                HomeStatusPill(
+                    title: viewModel.isPro ? "Pro active" : "Free plan",
+                    systemImage: viewModel.isPro ? "crown.fill" : "person.crop.circle",
+                    tint: viewModel.isPro ? AppTheme.ColorToken.pro : AppTheme.ColorToken.secondaryText
+                )
+            }
         }
+        .padding(AppTheme.Spacing.large)
+        .background(
+            LinearGradient(
+                colors: [
+                    AppTheme.ColorToken.cardBackground,
+                    AppTheme.ColorToken.primarySoft.opacity(0.42)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .stroke(Color.white.opacity(0.5), lineWidth: 1)
+        )
+        .shadow(color: AppTheme.Shadow.cardColor, radius: 16, y: 10)
     }
 
     private var summaryMetrics: some View {
@@ -139,20 +180,28 @@ struct DashboardView: View {
     }
 
     private var quickActions: some View {
-        HStack(spacing: AppTheme.Spacing.medium) {
-            Button {
-                router.navigate(to: .addDocument)
-            } label: {
-                Label("Add Document", systemImage: "plus")
-            }
-            .buttonStyle(.primaryApp)
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
+            sectionHeader(title: "Quick actions", systemImage: "bolt.fill")
 
-            Button {
-                router.navigate(to: .search)
-            } label: {
-                Label("Search", systemImage: "magnifyingglass")
+            HStack(spacing: AppTheme.Spacing.medium) {
+                HomeActionTile(
+                    title: "Add",
+                    subtitle: "New document",
+                    systemImage: "plus",
+                    tint: AppTheme.ColorToken.primary
+                ) {
+                    router.navigate(to: .addDocument)
+                }
+
+                HomeActionTile(
+                    title: "Search",
+                    subtitle: "Find quickly",
+                    systemImage: "magnifyingglass",
+                    tint: AppTheme.ColorToken.success
+                ) {
+                    router.navigate(to: .search)
+                }
             }
-            .buttonStyle(.secondaryApp)
         }
     }
 
