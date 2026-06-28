@@ -102,7 +102,7 @@ struct AddDocumentView: View {
                     Button {
                         subscriptionService.upgradeToPro()
                     } label: {
-                        Label("Mock Upgrade to Pro", systemImage: "crown.fill")
+                        Label("Upgrade to Pro for $1", systemImage: "crown.fill")
                     }
                     .buttonStyle(.secondaryApp)
                     .padding(.top, AppTheme.Spacing.small)

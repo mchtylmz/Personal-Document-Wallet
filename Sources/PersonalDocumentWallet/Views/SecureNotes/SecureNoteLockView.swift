@@ -70,7 +70,7 @@ struct SecureNoteLockView: View {
                     upgradeAction()
                 } label: {
                     HStack {
-                        Label("Mock Upgrade to Pro", systemImage: "sparkles")
+                        Label("Upgrade to Pro for $1", systemImage: "sparkles")
                             .fontWeight(.bold)
 
                         Spacer()

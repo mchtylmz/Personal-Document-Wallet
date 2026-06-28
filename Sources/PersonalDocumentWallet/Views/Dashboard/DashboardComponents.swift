@@ -118,7 +118,7 @@ struct UpgradeCard: View {
             Button {
                 action()
             } label: {
-                Label(plan == .pro ? "Switch to Free mock" : "Mock Upgrade to Pro", systemImage: plan == .pro ? "arrow.down.circle" : "arrow.up.circle.fill")
+                Label(plan == .pro ? "Switch to Free mock" : "Upgrade to Pro for $1", systemImage: plan == .pro ? "arrow.down.circle" : "arrow.up.circle.fill")
             }
             .dashboardButtonStyle(isSecondary: plan == .pro)
         }

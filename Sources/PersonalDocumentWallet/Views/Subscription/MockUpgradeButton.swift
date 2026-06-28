@@ -13,11 +13,11 @@ struct MockUpgradeButton: View {
                 upgradeAction()
             }
         } label: {
-            Label(isPro ? "Switch to Free mock" : "Mock Upgrade to Pro", systemImage: isPro ? "arrow.down.circle" : "arrow.up.circle.fill")
+            Label(isPro ? "Switch to Free mock" : "Mock Upgrade to Pro for $1", systemImage: isPro ? "arrow.down.circle" : "arrow.up.circle.fill")
                 .frame(maxWidth: .infinity)
         }
         .mockUpgradeButtonStyle(isSecondary: isPro)
-        .accessibilityLabel(isPro ? "Switch to Free mock" : "Mock Upgrade to Pro")
+        .accessibilityLabel(isPro ? "Switch to Free mock" : "Mock Upgrade to Pro for one dollar")
     }
 }
 

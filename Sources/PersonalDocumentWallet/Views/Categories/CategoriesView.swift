@@ -38,7 +38,7 @@ struct CategoriesView: View {
         }
         .alert("Pro required", isPresented: $isShowingProCategoryAlert) {
             Button("Cancel", role: .cancel) { }
-            Button("Mock Upgrade to Pro") {
+            Button("Upgrade to Pro for $1") {
                 subscriptionService.upgradeToPro()
             }
         } message: {

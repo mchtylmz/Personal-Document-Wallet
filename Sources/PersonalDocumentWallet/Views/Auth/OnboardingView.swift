@@ -424,7 +424,7 @@ private struct PlanStackIllustration: View {
                 planFeature("Unlimited attachments", isActive: true, light: true)
                 planFeature("Biometric note locking", isActive: true, light: true)
 
-                Text("$4.99 / MONTH")
+                        Text("$1 / MONTH")
                     .font(.caption.weight(.bold))
                     .padding(.top, AppTheme.Spacing.small)
             }
