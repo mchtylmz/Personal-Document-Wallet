@@ -12,4 +12,12 @@ struct SecureNotesViewModel {
     var noteCount: Int {
         notedDocuments.count
     }
+
+    var documentCount: Int {
+        documents.count
+    }
+
+    var latestNoteDocument: WalletDocument? {
+        notedDocuments.first
+    }
 }
