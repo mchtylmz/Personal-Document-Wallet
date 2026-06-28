@@ -18,17 +18,18 @@ struct DashboardView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: AppTheme.Spacing.xLarge) {
-                homeOverviewCard
-                summaryMetrics
-                quickActions
-                expiringPreview
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
+                homeHero
+                featuredActions
+                priorityPreview
                 recentDocuments
             }
-            .padding(AppTheme.Spacing.xLarge)
+            .padding(.horizontal, AppTheme.Spacing.large)
+            .padding(.top, AppTheme.Spacing.medium)
+            .padding(.bottom, AppTheme.Spacing.xLarge)
         }
-        .background(AppTheme.ColorToken.screenBackground)
+        .background(AppTheme.ColorToken.screenBackground.ignoresSafeArea())
         .navigationTitle("Home")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -49,106 +50,56 @@ struct DashboardView: View {
         }
     }
 
-    private var homeOverviewCard: some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
-            HStack(alignment: .top, spacing: AppTheme.Spacing.medium) {
-                VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
-                    Text("Home")
-                        .font(.largeTitle.bold())
-                        .foregroundStyle(.primary)
-
-                    Text(viewModel.expiringSoonCount > 0 ? "\(viewModel.expiringSoonCount) document needs attention soon" : "Your wallet looks calm today")
-                        .font(.body)
-                        .foregroundStyle(AppTheme.ColorToken.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Spacer()
-
-                Image(systemName: viewModel.expiringSoonCount > 0 ? "bell.badge.fill" : "checkmark.seal.fill")
-                    .font(.title2.weight(.bold))
-                    .foregroundStyle(viewModel.expiringSoonCount > 0 ? AppTheme.ColorToken.warning : AppTheme.ColorToken.success)
-                    .frame(width: 54, height: 54)
-                    .background((viewModel.expiringSoonCount > 0 ? AppTheme.ColorToken.warning : AppTheme.ColorToken.success).opacity(0.12))
-                    .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
-            }
-
-            HStack(spacing: AppTheme.Spacing.small) {
-                PlanBadge(plan: viewModel.plan)
-
-                HomeStatusPill(
-                    title: "\(viewModel.documentCount) docs",
-                    systemImage: "doc.text.fill",
-                    tint: AppTheme.ColorToken.primary
-                )
-
-                HomeStatusPill(
-                    title: viewModel.isPro ? "Pro active" : "Free plan",
-                    systemImage: viewModel.isPro ? "crown.fill" : "person.crop.circle",
-                    tint: viewModel.isPro ? AppTheme.ColorToken.pro : AppTheme.ColorToken.secondaryText
-                )
-            }
-        }
-        .padding(AppTheme.Spacing.large)
-        .background(
-            LinearGradient(
-                colors: [
-                    AppTheme.ColorToken.cardBackground,
-                    AppTheme.ColorToken.primarySoft.opacity(0.42)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .stroke(Color.white.opacity(0.5), lineWidth: 1)
-        )
-        .shadow(color: AppTheme.Shadow.cardColor, radius: 16, y: 10)
-    }
-
-    private var summaryMetrics: some View {
-        HStack(spacing: AppTheme.Spacing.medium) {
-            SummaryMetricCard(
-                title: "Documents",
-                value: "\(viewModel.documentCount)",
-                systemImage: "doc.text.fill",
-                tint: AppTheme.ColorToken.primary
-            )
-
-            SummaryMetricCard(
-                title: "Attention",
-                value: "\(viewModel.expiringSoonCount)",
-                systemImage: "clock.badge.exclamationmark.fill",
-                tint: viewModel.expiringSoonCount > 0 ? AppTheme.ColorToken.warning : AppTheme.ColorToken.success
-            )
-        }
-    }
-
-    private var expiringPreview: some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            sectionHeader(title: "Needs attention", systemImage: "clock.badge.exclamationmark.fill")
-
-            if viewModel.expiringSoonDocuments.isEmpty {
-                EmptyStateView(
-                    systemImage: "checkmark.seal.fill",
-                    title: "No urgent documents",
-                    message: "Documents expiring within 30 days or already expired will appear here."
-                )
+    private var homeHero: some View {
+        Button {
+            if let firstAttentionDocument = viewModel.expiringSoonDocuments.first {
+                router.navigate(to: .documentDetail(firstAttentionDocument.id))
             } else {
-                ForEach(viewModel.expiringSoonDocuments.prefix(3)) { document in
-                    ExpiringPreviewCard(document: document) {
-                        router.navigate(to: .documentDetail(document.id))
+                router.navigate(to: .search)
+            }
+        } label: {
+            ModernHomeHeroCard(
+                greeting: "Hi, \(viewModel.userName.components(separatedBy: " ").first ?? viewModel.userName)",
+                statusTitle: viewModel.expiringSoonCount > 0 ? "\(viewModel.expiringSoonCount) needs attention" : "Everything looks good",
+                statusSubtitle: viewModel.expiringSoonCount > 0 ? "Your next important document is ready to review." : "No urgent expiry dates in your wallet today.",
+                documentCount: viewModel.documentCount,
+                attentionCount: viewModel.expiringSoonCount,
+                plan: viewModel.plan,
+                needsAttention: viewModel.expiringSoonCount > 0,
+                tint: statusTint
+            )
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var priorityPreview: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
+            sectionHeader(title: "Next")
+            if viewModel.expiringSoonDocuments.isEmpty {
+                CalmHomeEmptyCard {
+                    router.navigate(to: .addDocument)
+                }
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(viewModel.expiringSoonDocuments.prefix(2)) { document in
+                        MinimalDocumentRow(document: document, showsStatus: true) {
+                            router.navigate(to: .documentDetail(document.id))
+                        }
+
+                        if document.id != viewModel.expiringSoonDocuments.prefix(2).last?.id {
+                            Divider()
+                                .padding(.leading, 56)
+                        }
                     }
                 }
+                .homeListGroup()
             }
         }
     }
 
     private var recentDocuments: some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            sectionHeader(title: "Recently added", systemImage: "clock.arrow.circlepath")
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
+            sectionHeader(title: "Recent")
 
             if viewModel.recentDocuments.isEmpty {
                 EmptyStateView(
@@ -159,63 +110,55 @@ struct DashboardView: View {
             } else {
                 VStack(spacing: 0) {
                     ForEach(viewModel.recentDocuments) { document in
-                        RecentDocumentRow(document: document) {
+                        MinimalDocumentRow(document: document, showsStatus: false) {
                             router.navigate(to: .documentDetail(document.id))
                         }
 
                         if document.id != viewModel.recentDocuments.last?.id {
                             Divider()
-                                .padding(.leading, 64)
+                                .padding(.leading, 56)
                         }
                     }
                 }
-                .background(AppTheme.ColorToken.cardBackground)
-                .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: AppTheme.Radius.large, style: .continuous)
-                        .stroke(AppTheme.ColorToken.border, lineWidth: 1)
-                )
+                .homeListGroup()
             }
         }
     }
 
-    private var quickActions: some View {
-        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            sectionHeader(title: "Quick actions", systemImage: "bolt.fill")
-
-            HStack(spacing: AppTheme.Spacing.medium) {
-                HomeActionTile(
-                    title: "Add",
-                    subtitle: "New document",
-                    systemImage: "plus",
-                    tint: AppTheme.ColorToken.primary
-                ) {
-                    router.navigate(to: .addDocument)
-                }
-
-                HomeActionTile(
-                    title: "Search",
-                    subtitle: "Find quickly",
-                    systemImage: "magnifyingglass",
-                    tint: AppTheme.ColorToken.success
-                ) {
-                    router.navigate(to: .search)
-                }
-            }
-        }
-    }
-
-    private func sectionHeader(title: String, systemImage: String) -> some View {
+    private var featuredActions: some View {
         HStack(spacing: AppTheme.Spacing.small) {
-            Image(systemName: systemImage)
-                .foregroundStyle(AppTheme.ColorToken.primary)
+            DecoratedHomeAction(
+                title: "Add",
+                subtitle: "Track a document",
+                systemImage: "plus",
+                tint: AppTheme.ColorToken.primary
+            ) {
+                router.navigate(to: .addDocument)
+            }
 
+            DecoratedHomeAction(
+                title: "Find",
+                subtitle: "Search wallet",
+                systemImage: "magnifyingglass",
+                tint: AppTheme.ColorToken.success
+            ) {
+                router.navigate(to: .search)
+            }
+        }
+    }
+
+    private func sectionHeader(title: String) -> some View {
+        HStack(spacing: AppTheme.Spacing.small) {
             Text(title)
-                .font(.headline.bold())
+                .font(.subheadline.weight(.bold))
                 .foregroundStyle(AppTheme.ColorToken.primary)
 
             Spacer()
         }
+    }
+
+    private var statusTint: Color {
+        viewModel.expiringSoonCount > 0 ? AppTheme.ColorToken.warning : AppTheme.ColorToken.success
     }
 
     private func togglePlan() {
